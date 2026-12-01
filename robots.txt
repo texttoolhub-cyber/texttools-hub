@@ -1,0 +1,9 @@
+# Robots.txt for TextTools Hub
+# Allows crawling of all public pages and rendering assets (CSS, JavaScript, and SVG/images).
+
+User-agent: *
+Allow: /
+
+# Production domain not yet configured.
+# After deploying to your live domain, add the active sitemap URL below:
+# Sitemap: https://YOUR-DOMAIN.example/sitemap.xml

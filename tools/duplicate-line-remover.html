@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duplicate Line Remover — Remove Repeated Lines Online — TextTools Hub</title>
+  <meta name="description" content="Remove duplicate lines from lists, logs, and notes instantly in your browser with case-sensitive matching, whitespace trimming, and empty line removal.">
+  <meta property="og:title" content="Duplicate Line Remover — Remove Repeated Lines Online — TextTools Hub">
+  <meta property="og:description" content="Remove duplicate lines from lists, logs, and notes instantly in your browser with case-sensitive matching, whitespace trimming, and empty line removal.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TextTools Hub">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/duplicate-line-remover.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does the Duplicate Line Remover preserve the original order of my list?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. By default, Keep the first occurrence preserves the first appearance of each unique line in its exact original order without sorting alphabetically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does case-sensitive matching work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When Case-sensitive matching is enabled, lines like Hello and hello are treated as distinct entries and both are kept. When disabled, they are treated as duplicates."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens when I enable Trim whitespace before comparing lines?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The tool ignores leading and trailing spaces or tabs when checking whether two lines match, so lines that differ only by outer spacing are properly detected as duplicates."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I remove blank lines at the same time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Enable Remove empty lines to strip blank lines from the final output while removing duplicates, or uncheck Remove duplicate lines if you only want to strip empty lines."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my text uploaded or stored on a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All duplicate line checks, statistics updates, clipboard copying, and .txt file downloads run locally inside your web browser. Nothing is uploaded or stored."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="TextTools Hub Home">
+        <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="32" height="32">
+        <span>TextTools Hub</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../index.html#popular-tools">Free Tools</a></li>
+          <li><a class="nav-link" href="../guides.html">Guides</a></li>
+          <li><a class="nav-link" href="../about.html">About</a></li>
+          <li><a class="nav-link" href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tool-page-banner" aria-labelledby="dlr-heading">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb-list">
+            <li class="breadcrumb-item"><a class="breadcrumb-link" href="../index.html">Home</a></li>
+            <li class="breadcrumb-item"><a class="breadcrumb-link" href="../index.html#popular-tools">Free Tools</a></li>
+            <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Duplicate Line Remover</span></li>
+          </ol>
+        </nav>
+
+        <h1 id="dlr-heading" class="page-title">Duplicate Line Remover</h1>
+        <p class="page-subtitle">
+          Remove repeated lines from lists, keywords, logs, and notes while preserving unique entries and original order—processed locally in your browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-workspace-section" aria-label="Duplicate Line Remover Tool">
+      <div class="container">
+        <div class="tool-workspace">
+          <!-- Line Statistics Cards -->
+          <div id="dlr-stats" class="tool-stats-grid tool-stats-grid--three" aria-live="polite" aria-atomic="true">
+            <div class="stat-card stat-card--primary">
+              <span id="dlr-original-lines" class="stat-value">0</span>
+              <span class="stat-label">Original lines</span>
+            </div>
+            <div class="stat-card">
+              <span id="dlr-removed-lines" class="stat-value">0</span>
+              <span class="stat-label">Duplicate lines removed</span>
+            </div>
+            <div class="stat-card">
+              <span id="dlr-remaining-lines" class="stat-value">0</span>
+              <span class="stat-label">Remaining lines</span>
+            </div>
+          </div>
+
+          <!-- Cleaning Options -->
+          <div class="clean-options-card" role="region" aria-labelledby="dlr-options-heading">
+            <div class="clean-options-header">
+              <div>
+                <h2 id="dlr-options-heading" class="limit-title">Cleaning Options</h2>
+                <span class="counter-hint">Combine matching and cleanup rules below</span>
+              </div>
+            </div>
+
+            <div class="clean-options-grid">
+              <label class="clean-option-item" for="opt-dlr-remove-dups">
+                <input type="checkbox" id="opt-dlr-remove-dups" class="clean-option-checkbox" checked>
+                <span class="clean-option-text">
+                  <span class="clean-option-title">Remove duplicate lines</span>
+                  <span class="clean-option-desc">Filter out repeated lines while keeping unique entries intact.</span>
+                </span>
+              </label>
+
+              <label class="clean-option-item" for="opt-dlr-case-sensitive">
+                <input type="checkbox" id="opt-dlr-case-sensitive" class="clean-option-checkbox" checked>
+                <span class="clean-option-text">
+                  <span class="clean-option-title">Case-sensitive matching</span>
+                  <span class="clean-option-desc">Treat "Hello" and "hello" as different lines when checked.</span>
+                </span>
+              </label>
+
+              <label class="clean-option-item" for="opt-dlr-trim-whitespace">
+                <input type="checkbox" id="opt-dlr-trim-whitespace" class="clean-option-checkbox">
+                <span class="clean-option-text">
+                  <span class="clean-option-title">Trim whitespace before comparing lines</span>
+                  <span class="clean-option-desc">Ignore leading and trailing spaces when checking for duplicates.</span>
+                </span>
+              </label>
+
+              <label class="clean-option-item" for="opt-dlr-remove-empty">
+                <input type="checkbox" id="opt-dlr-remove-empty" class="clean-option-checkbox">
+                <span class="clean-option-text">
+                  <span class="clean-option-title">Remove empty lines</span>
+                  <span class="clean-option-desc">Exclude blank lines from the cleaned output list.</span>
+                </span>
+              </label>
+
+              <label class="clean-option-item" for="opt-dlr-keep-first">
+                <input type="checkbox" id="opt-dlr-keep-first" class="clean-option-checkbox" checked>
+                <span class="clean-option-text">
+                  <span class="clean-option-title">Keep the first occurrence</span>
+                  <span class="clean-option-desc">Preserve the first instance in original order (uncheck to keep the last).</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Input & Output Areas -->
+          <div class="tool-editor-card">
+            <div class="case-panes">
+              <div>
+                <div class="counter-toolbar">
+                  <label class="counter-label" for="dlr-input">Original Lines</label>
+                  <span class="counter-hint">One item per line</span>
+                </div>
+                <textarea
+                  id="dlr-input"
+                  class="counter-textarea case-textarea"
+                  placeholder="Paste your list, keywords, URLs, or text lines here..."
+                  rows="9"
+                  aria-describedby="dlr-stats dlr-options-heading"
+                ></textarea>
+              </div>
+
+              <div>
+                <div class="counter-toolbar">
+                  <label class="counter-label" for="dlr-output">Cleaned Result</label>
+                  <span class="counter-hint">Updates automatically</span>
+                </div>
+                <textarea
+                  id="dlr-output"
+                  class="counter-textarea case-textarea case-output-textarea"
+                  placeholder="Unique lines will appear here..."
+                  rows="9"
+                  readonly
+                  aria-live="polite"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="tool-actions-bar">
+              <p id="dlr-status" class="tool-status" role="status" aria-live="polite"></p>
+
+              <div class="tool-buttons">
+                <button type="button" id="dlr-remove-btn" class="btn btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Remove Duplicates
+                </button>
+
+                <button type="button" id="dlr-copy-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy Result
+                </button>
+
+                <button type="button" id="dlr-download-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Download Result
+                </button>
+
+                <button type="button" id="dlr-clear-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO Content Sections -->
+    <section class="section section-muted" aria-labelledby="what-is-dlr">
+      <div class="container">
+        <div class="article-content">
+          <h2 id="what-is-dlr">What Is a Duplicate Line Remover?</h2>
+          <p>
+            A Duplicate Line Remover is a browser-based utility that scans multi-line text, identifies repeated entries, and outputs a clean list containing only unique lines. Unlike spreadsheet filters that rearrange rows or require formulas, this tool preserves the natural order of your lines and handles accented letters, emojis, numbers, punctuation, and mixed line endings smoothly.
+          </p>
+          <p>
+            Everything happens directly inside your browser without uploading data to a server, making it safe for internal lists, keyword exports, and client records.
+          </p>
+
+          <div class="section-subblock">
+            <h2>How to Remove Duplicate Lines</h2>
+            <p>
+              Cleaning a list takes just a few seconds:
+            </p>
+            <div class="feature-list">
+              <div class="feature-list-item">
+                <h3>1. Paste Your Text</h3>
+                <span>Enter or paste your list into the Original Lines box. Each line break defines a separate line item.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>2. Choose Matching Options</h3>
+                <span>Toggle case sensitivity, whitespace trimming before comparison, empty line removal, and first or last occurrence preference.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>3. Review Live Statistics</h3>
+                <span>Check Original lines, Duplicate lines removed, and Remaining lines right above the options panel, or click Remove Duplicates for a summary status.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>4. Copy or Download</h3>
+                <span>Use Copy Result to copy the cleaned lines to your clipboard, or click Download Result to save a plain UTF-8 <code>.txt</code> file.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-subblock">
+            <h2>Why Remove Duplicate Lines?</h2>
+            <p>
+              Repeated lines create noise in exported datasets, inflate word or character totals, and cause redundant work when reviewing leads, URLs, tags, or configuration entries. Removing duplicates ensures every line appears once, saving time and reducing manual errors before importing lists into another tool or document.
+            </p>
+            <p>
+              If your list also contains stray spaces or inconsistent capitalization, combine this step with our <a class="inline-link" href="remove-extra-spaces.html">Remove Extra Spaces</a> tool or <a class="inline-link" href="case-converter.html">Case Converter</a>, and check final totals with the <a class="inline-link" href="word-counter.html">Word Counter</a>, <a class="inline-link" href="character-counter.html">Character Counter</a>, or <a class="inline-link" href="reading-time-calculator.html">Reading Time Calculator</a>.
+            </p>
+          </div>
+
+          <div class="section-subblock">
+            <h2>Common Uses</h2>
+            <h3>Deduplicating Keyword and Tag Lists</h3>
+            <p>
+              SEO specialists and writers combine keyword exports from multiple sources and quickly strip overlapping terms while keeping original priority order intact.
+            </p>
+
+            <h3>Cleaning Imported Contacts, URLs, and Notes</h3>
+            <p>
+              Enable <strong>Trim whitespace before comparing lines</strong> and disable <strong>Case-sensitive matching</strong> to catch near-duplicates that only differ by extra spaces or capitalization.
+            </p>
+
+            <h3>Tidying Log Snippets and Plain Text Files</h3>
+            <p>
+              Developers and analysts filter repeated log entries and remove blank lines in seconds before sharing or archiving a clean <code>.txt</code> file.
+            </p>
+
+            <h3>Helpful List-Cleaning Guides</h3>
+            <p>
+              For walkthroughs and matching examples, see <a class="inline-link" href="../guides/how-to-remove-duplicate-lines.html">how to remove duplicate lines from text</a> and <a class="inline-link" href="../guides/how-to-remove-extra-spaces-from-text.html">how to remove extra spaces from text</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" aria-labelledby="dlr-faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="dlr-faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Answers to common questions about duplicate matching, line order, whitespace trimming, and privacy.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Does the Duplicate Line Remover preserve the original order of my list?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. By default, <strong>Keep the first occurrence</strong> preserves the first appearance of each unique line in its exact original order without sorting alphabetically.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How does case-sensitive matching work?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              When <strong>Case-sensitive matching</strong> is enabled, lines like <code>Hello</code> and <code>hello</code> are treated as distinct entries and both are kept. When disabled, they are treated as duplicates.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>What happens when I enable Trim whitespace before comparing lines?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              The tool ignores leading and trailing spaces or tabs when checking whether two lines match, so lines that differ only by outer spacing are properly detected as duplicates.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Can I remove blank lines at the same time?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. Enable <strong>Remove empty lines</strong> to strip blank lines from the final output while removing duplicates, or uncheck <strong>Remove duplicate lines</strong> if you only want to strip empty lines.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Is my text uploaded or stored on a server?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. All duplicate line checks, statistics updates, clipboard copying, and <code>.txt</code> file downloads run locally inside your web browser. Nothing is uploaded or stored.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="28" height="28">
+            <span>TextTools Hub</span>
+          </a>
+          <p class="footer-brand-desc">Free Online Text Tools to Make Your Work Easier.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav-list">
+            <li><a class="footer-link" href="../about.html">About</a></li>
+            <li><a class="footer-link" href="../contact.html">Contact</a></li>
+            <li><a class="footer-link" href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a class="footer-link" href="../terms-and-conditions.html">Terms and Conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> TextTools Hub. All rights reserved.</p>
+        <p>Browser-based text utilities with no account required.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

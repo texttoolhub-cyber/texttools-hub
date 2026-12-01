@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remove Extra Spaces — Free Online Whitespace Cleaner — TextTools Hub</title>
+  <meta name="description" content="Clean up your text instantly by removing extra spaces, unnecessary whitespace, duplicate blank lines, and unwanted tabs with this free online tool.">
+  <meta property="og:title" content="Remove Extra Spaces — Free Online Whitespace Cleaner — TextTools Hub">
+  <meta property="og:description" content="Clean up your text instantly by removing extra spaces, unnecessary whitespace, duplicate blank lines, and unwanted tabs with this free online tool.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TextTools Hub">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/remove-extra-spaces.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does Remove Extra Spaces do to line breaks and paragraphs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "By default, Remove Extra Spaces Between Words preserves single line breaks and paragraph breaks while collapsing repeated spaces between words. Enabling Remove Extra Blank Lines reduces multiple consecutive empty lines down to a single blank line so paragraph spacing stays clean."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is Remove Extra Spaces Between Words different from Remove All Spaces?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Remove Extra Spaces Between Words keeps one single space between words so your sentences remain readable. Remove All Spaces strips every regular space character completely while preserving punctuation, emojis, and line breaks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will this tool preserve accented letters, Unicode text, and emojis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All cleaning rules target whitespace characters such as spaces and tabs without altering accented characters, international alphabets, punctuation marks, or emojis."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Remove All Unnecessary Whitespace do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Clicking Remove All Unnecessary Whitespace applies all standard cleanup options together: removing extra spaces between words, trimming leading and trailing spaces on each line, converting or removing tabs, and collapsing duplicate blank lines while keeping normal paragraph separation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my text uploaded or stored anywhere when cleaning whitespace?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All whitespace removal, statistics, clipboard copying, and file downloads happen locally inside your web browser. Nothing is uploaded to a server or stored in a database."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="TextTools Hub Home">
+        <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="32" height="32">
+        <span>TextTools Hub</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../index.html#popular-tools">Free Tools</a></li>
+          <li><a class="nav-link" href="../guides.html">Guides</a></li>
+          <li><a class="nav-link" href="../about.html">About</a></li>
+          <li><a class="nav-link" href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tool-page-banner" aria-labelledby="remove-spaces-heading">
+      <div class="container">
+        <h1 id="remove-spaces-heading" class="page-title">Remove Extra Spaces</h1>
+        <p class="page-subtitle">
+          Clean up your text instantly by removing extra spaces, unnecessary whitespace, duplicate blank lines, and unwanted tabs with this free online tool.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-workspace-section" aria-label="Remove Extra Spaces Tool">
+      <div class="container">
+        <div class="tool-workspace">
+          <!-- Live Statistics Cards -->
+          <div id="res-stats" class="tool-stats-grid tool-stats-grid--four" aria-live="polite" aria-atomic="true">
+            <div class="stat-card stat-card--primary">
+              <span id="res-words" class="stat-value">0</span>
+              <span class="stat-label">Words</span>
+            </div>
+            <div class="stat-card">
+              <span id="res-chars" class="stat-value">0</span>
+              <span class="stat-label">Characters</span>
+            </div>
+            <div class="stat-card">
+              <span id="res-chars-no-spaces" class="stat-value">0</span>
+              <span class="stat-label">Characters (no spaces)</span>
+            </div>
+            <div class="stat-card">
+              <span id="res-lines" class="stat-value">0</span>
+              <span class="stat-label">Lines</span>
+            </div>
+          </div>
+
+          <!-- Cleaning Options Card -->
+          <div class="clean-options-card" role="region" aria-labelledby="clean-options-heading">
+            <div class="clean-options-header">
+              <div>
+                <h2 id="clean-options-heading" class="limit-title">Cleaning Options</h2>
+                <span class="counter-hint">Toggle individual rules or apply standard cleanup</span>
+              </div>
+
+              <div class="clean-presets-row">
+                <button type="button" id="res-apply-standard-btn" class="limit-preset-btn is-active" aria-pressed="true">
+                  Remove All Unnecessary Whitespace
+                </button>
+                <button type="button" id="res-reset-options-btn" class="limit-preset-btn" aria-pressed="false">
+                  Uncheck All
+                </button>
+              </div>
+            </div>
+
+            <div class="clean-options-grid">
+              <label class="clean-option-item" for="opt-extra-spaces">
+                <input type="checkbox" id="opt-extra-spaces" class="clean-option-checkbox" checked>
+                <span class="clean-option-text">
+                  <span class="clean-option-title">Remove Extra Spaces Between Words</span>
+                  <span class="clean-option-desc">Collapse repeated spaces between words to one space while keeping line breaks.</span>
+                </span>
+              </label>
+
+              <label class="clean-option-item" for="opt-trim-leading">
+                <input type="checkbox" id="opt-trim-leading" class="clean-option-checkbox" checked>
+                <span class="clean-option-text">
+                  <span class="clean-option-title">Trim Leading Spaces</span>
+                  <span class="clean-option-desc">Remove extra spaces at the start of every line.</span>
+                </span>
+              </label>
+
+              <label class="clean-option-item" for="opt-trim-trailing">
+                <input type="checkbox" id="opt-trim-trailing" class="clean-option-checkbox" checked>
+                <span class="clean-option-text">
+                  <span class="clean-option-title">Trim Trailing Spaces</span>
+                  <span class="clean-option-desc">Remove stray spaces at the end of every line.</span>
+                </span>
+              </label>
+
+              <label class="clean-option-item" for="opt-extra-blank-lines">
+                <input type="checkbox" id="opt-extra-blank-lines" class="clean-option-checkbox" checked>
+                <span class="clean-option-text">
+                  <span class="clean-option-title">Remove Extra Blank Lines</span>
+                  <span class="clean-option-desc">Reduce multiple blank lines down to a single paragraph break.</span>
+                </span>
+              </label>
+
+              <label class="clean-option-item" for="opt-remove-tabs">
+                <input type="checkbox" id="opt-remove-tabs" class="clean-option-checkbox" checked>
+                <span class="clean-option-text">
+                  <span class="clean-option-title">Remove Tabs</span>
+                  <span class="clean-option-desc">Strip outer tabs and replace inline tab characters with a single space.</span>
+                </span>
+              </label>
+
+              <label class="clean-option-item" for="opt-remove-all-spaces">
+                <input type="checkbox" id="opt-remove-all-spaces" class="clean-option-checkbox">
+                <span class="clean-option-text">
+                  <span class="clean-option-title">Remove All Spaces</span>
+                  <span class="clean-option-desc">Remove every regular space between words while preserving punctuation.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Original & Cleaned Text Panels -->
+          <div class="tool-editor-card">
+            <div class="case-panes">
+              <div>
+                <div class="counter-toolbar">
+                  <label class="counter-label" for="res-input">Original Text</label>
+                  <span class="counter-hint">Cleans locally in your browser</span>
+                </div>
+                <textarea
+                  id="res-input"
+                  class="counter-textarea case-textarea"
+                  placeholder="Paste messy text with extra spaces, tabs, or blank lines here..."
+                  rows="9"
+                  aria-describedby="res-stats clean-options-heading"
+                ></textarea>
+              </div>
+
+              <div>
+                <div class="counter-toolbar">
+                  <label class="counter-label" for="res-output">Cleaned Text</label>
+                  <span class="counter-hint">Updates automatically as options change</span>
+                </div>
+                <textarea
+                  id="res-output"
+                  class="counter-textarea case-textarea case-output-textarea"
+                  placeholder="Your cleaned text will appear here..."
+                  rows="9"
+                  readonly
+                  aria-live="polite"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="tool-actions-bar">
+              <p id="res-status" class="tool-status" role="status" aria-live="polite"></p>
+
+              <div class="tool-buttons">
+                <button type="button" id="res-clean-btn" class="btn btn-primary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Clean Text
+                </button>
+
+                <button type="button" id="res-copy-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy Text
+                </button>
+
+                <button type="button" id="res-download-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Download Text
+                </button>
+
+                <button type="button" id="res-clear-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                  Clear Text
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational / SEO Content -->
+    <section class="section section-muted" aria-labelledby="how-res-works">
+      <div class="container">
+        <div class="article-content">
+          <h2 id="how-res-works">How the Remove Extra Spaces Tool Works</h2>
+          <p>
+            The TextTools Hub Remove Extra Spaces tool inspects your text directly inside your browser and applies only the whitespace rules you choose. Your original input stays untouched in the left panel while the cleaned version renders immediately in the right panel, so toggling any checkbox never causes accidental data loss.
+          </p>
+          <p>
+            All text normalization is Unicode-aware: accented characters, non-Latin scripts, punctuation, and emojis remain completely intact. Once your formatting is tidy, you can quickly verify lengths or refine capitalization using our <a class="inline-link" href="word-counter.html">Word Counter</a>, <a class="inline-link" href="character-counter.html">Character Counter</a>, <a class="inline-link" href="case-converter.html">Case Converter</a>, or <a class="inline-link" href="reading-time-calculator.html">Reading Time Calculator</a>.
+          </p>
+
+          <div class="section-subblock">
+            <h2>What Are Extra Spaces in Text?</h2>
+            <p>
+              Extra whitespace often sneaks into documents when copying paragraphs from PDFs, emails, spreadsheets, or web pages. Common artifacts include double or triple spaces between words, hidden indentation at the start of lines, trailing spaces at line endings, stray tab characters, and stacked blank lines that break layout consistency.
+            </p>
+            <p>
+              Even though extra spaces are sometimes invisible at a glance, they can inflate character counts, cause awkward wrapping in CMS editors, and interfere with form validation or CSV imports.
+            </p>
+          </div>
+
+          <div class="section-subblock">
+            <h2>Different Ways to Remove Unnecessary Spaces</h2>
+            <p>
+              Every cleanup task is slightly different, so you can enable individual options or click <strong>Remove All Unnecessary Whitespace</strong> to apply standard rules together:
+            </p>
+
+            <div class="feature-list">
+              <div class="feature-list-item">
+                <h3>Extra Spaces Between Words</h3>
+                <span>Replaces two or more consecutive spaces between words with a single space while keeping your existing line breaks intact.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Leading &amp; Trailing Spaces</h3>
+                <span>Trims unwanted spaces from the start or end of each line without touching spacing inside sentences.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Duplicate Blank Lines</h3>
+                <span>Collapses three or more consecutive line breaks into one clean blank line so paragraphs stay clearly separated.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Tabs &amp; Full Space Removal</h3>
+                <span>Removes outer tabs or converts inline tabs into a single space, or use Remove All Spaces when you need compact, space-free strings with punctuation preserved.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-subblock">
+            <h2>Common Uses of a Remove Extra Spaces Tool</h2>
+            <h3>Cleaning Text Copied from PDFs and Documents</h3>
+            <p>
+              Copying text out of PDF files frequently introduces uneven word gaps and ragged line indents. Running it through this cleaner restores smooth spacing before you check draft pacing in the <a class="inline-link" href="reading-time-calculator.html">Reading Time Calculator</a>.
+            </p>
+
+            <h3>Preparing Copy for CMS, SEO, and Forms</h3>
+            <p>
+              Trailing spaces and double spaces waste valuable characters in title tags, meta descriptions, and form fields. Clean your copy first, then verify exact totals with the <a class="inline-link" href="character-counter.html">Character Counter</a> or <a class="inline-link" href="word-counter.html">Word Counter</a>.
+            </p>
+
+            <h3>Standardizing Lists and Imported Data</h3>
+            <p>
+              Spreadsheets and exported notes often contain stray tabs and leading spaces that break sorting or matching. Cleaning whitespace alongside the <a class="inline-link" href="case-converter.html">Case Converter</a> produces consistent, ready-to-use records.
+            </p>
+          </div>
+
+          <div class="section-subblock">
+            <h2>Benefits of Cleaning Text Online</h2>
+            <p>
+              Cleaning whitespace manually with find-and-replace takes multiple passes and can easily strip needed paragraph breaks. A dedicated browser-based cleaner lets you preview results live, toggle specific rules safely, and copy or download the finished <code>.txt</code> file in seconds—without installing software or creating an account.
+            </p>
+            <p>
+              For step-by-step instructions (including Microsoft Word tips), read <a class="inline-link" href="../guides/how-to-remove-extra-spaces-from-text.html">how to remove extra spaces from text</a> or <a class="inline-link" href="../guides/how-to-write-clear-readable-text.html">how to write clear and readable text</a>. If your list also contains repeated lines, use our <a class="inline-link" href="duplicate-line-remover.html">Duplicate Line Remover</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" aria-labelledby="res-faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="res-faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Answers to common questions about removing extra spaces, tabs, and duplicate blank lines.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>What does Remove Extra Spaces do to line breaks and paragraphs?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              By default, <strong>Remove Extra Spaces Between Words</strong> preserves single line breaks and paragraph breaks while collapsing repeated spaces between words. Enabling <strong>Remove Extra Blank Lines</strong> reduces multiple consecutive empty lines down to a single blank line so paragraph spacing stays clean.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How is Remove Extra Spaces Between Words different from Remove All Spaces?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <strong>Remove Extra Spaces Between Words</strong> keeps one single space between words so your sentences remain readable. <strong>Remove All Spaces</strong> strips every regular space character completely while preserving punctuation, emojis, and line breaks.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Will this tool preserve accented letters, Unicode text, and emojis?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. All cleaning rules target whitespace characters such as spaces and tabs without altering accented characters, international alphabets, punctuation marks, or emojis.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>What does Remove All Unnecessary Whitespace do?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Clicking <strong>Remove All Unnecessary Whitespace</strong> applies all standard cleanup options together: removing extra spaces between words, trimming leading and trailing spaces on each line, converting or removing tabs, and collapsing duplicate blank lines while keeping normal paragraph separation.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Is my text uploaded or stored anywhere when cleaning whitespace?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. All whitespace removal, statistics, clipboard copying, and file downloads happen locally inside your web browser. Nothing is uploaded to a server or stored in a database.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="28" height="28">
+            <span>TextTools Hub</span>
+          </a>
+          <p class="footer-brand-desc">Free Online Text Tools to Make Your Work Easier.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav-list">
+            <li><a class="footer-link" href="../about.html">About</a></li>
+            <li><a class="footer-link" href="../contact.html">Contact</a></li>
+            <li><a class="footer-link" href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a class="footer-link" href="../terms-and-conditions.html">Terms and Conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> TextTools Hub. All rights reserved.</p>
+        <p>Browser-based text utilities with no account required.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

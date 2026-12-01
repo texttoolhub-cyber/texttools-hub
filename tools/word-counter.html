@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online Word Counter &amp; Text Statistics Tool — TextTools Hub</title>
+  <meta name="description" content="Count words, characters with and without spaces, sentences, paragraphs, and reading or speaking time instantly in your browser—free, fast, and private.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/word-counter.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my text saved or sent to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Everything runs locally inside your browser. Your text never leaves your device, and nothing is uploaded, logged, or stored on a backend server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are multiple spaces and blank lines handled?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Extra spaces, tabs, and repeated line breaks do not inflate the word or paragraph counts. Only non-whitespace word groups count as words, and blank lines between paragraphs are ignored when counting paragraphs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between characters with and without spaces?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Characters (with spaces) counts every character in your text including spaces and line breaks, which matches limits used by social platforms and SEO meta tags. Characters (no spaces) excludes all whitespace characters."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are reading time and speaking time estimated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reading time uses an average silent reading pace of 200 words per minute, while speaking time uses an average spoken presentation pace of 130 words per minute. Actual times can vary depending on topic complexity and delivery speed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I download my text after checking the counts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click the \"Download .txt\" button below the editor to save your current text directly to your device as a plain UTF-8 text file, or use \"Copy text\" to copy it to your clipboard."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="TextTools Hub Home">
+        <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="32" height="32">
+        <span>TextTools Hub</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../index.html#popular-tools">Free Tools</a></li>
+          <li><a class="nav-link" href="../guides.html">Guides</a></li>
+          <li><a class="nav-link" href="../about.html">About</a></li>
+          <li><a class="nav-link" href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tool-page-banner" aria-labelledby="word-counter-heading">
+      <div class="container">
+        <h1 id="word-counter-heading" class="page-title">Word Counter</h1>
+        <p class="page-subtitle">
+          Count words, characters, sentences, paragraphs, and estimated reading or speaking times instantly—processed privately inside your browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-workspace-section" aria-label="Word Counter Tool">
+      <div class="container">
+        <div class="tool-workspace">
+          <!-- Live Statistics Grid -->
+          <div id="wc-stats" class="tool-stats-grid" aria-live="polite" aria-atomic="true">
+            <div class="stat-card stat-card--primary">
+              <span id="wc-words" class="stat-value">0</span>
+              <span class="stat-label">Words</span>
+            </div>
+            <div class="stat-card">
+              <span id="wc-chars-with-spaces" class="stat-value">0</span>
+              <span class="stat-label">Characters (with spaces)</span>
+            </div>
+            <div class="stat-card">
+              <span id="wc-chars-no-spaces" class="stat-value">0</span>
+              <span class="stat-label">Characters (no spaces)</span>
+            </div>
+            <div class="stat-card">
+              <span id="wc-sentences" class="stat-value">0</span>
+              <span class="stat-label">Sentences</span>
+            </div>
+            <div class="stat-card">
+              <span id="wc-paragraphs" class="stat-value">0</span>
+              <span class="stat-label">Paragraphs</span>
+            </div>
+            <div class="stat-card">
+              <span id="wc-reading-time" class="stat-value stat-value--text">0 sec</span>
+              <span class="stat-label">Est. Reading Time</span>
+            </div>
+            <div class="stat-card">
+              <span id="wc-speaking-time" class="stat-value stat-value--text">0 sec</span>
+              <span class="stat-label">Est. Speaking Time</span>
+            </div>
+          </div>
+
+          <!-- Text Editor & Actions -->
+          <div class="tool-editor-card">
+            <div class="counter-toolbar">
+              <label class="counter-label" for="wc-input">Enter or paste your text</label>
+              <span class="counter-hint">100% client-side — never uploaded</span>
+            </div>
+
+            <textarea
+              id="wc-input"
+              class="counter-textarea tool-textarea"
+              placeholder="Start typing or paste an article, essay, email, or script here..."
+              rows="10"
+              aria-describedby="wc-stats wc-status"
+            ></textarea>
+
+            <div class="tool-actions-bar">
+              <p id="wc-status" class="tool-status" role="status" aria-live="polite"></p>
+
+              <div class="tool-buttons">
+                <button type="button" id="wc-copy-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy text
+                </button>
+
+                <button type="button" id="wc-download-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Download .txt
+                </button>
+
+                <button type="button" id="wc-clear-btn" class="btn btn-primary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explanatory Content -->
+    <section class="section section-muted" aria-labelledby="how-it-works-heading">
+      <div class="container">
+        <div class="article-content">
+          <h2 id="how-it-works-heading">How the Word Counter Works</h2>
+          <p>
+            Whether you are writing an academic essay, drafting a blog post, preparing a speech, or checking character limits for search snippets, tracking text length in real time helps keep your writing clear and concise. As soon as you type or paste content into the editor above, every metric updates automatically in your browser.
+          </p>
+          <p>
+            No text is ever transmitted to a server or stored externally. All calculations run locally in JavaScript, making this tool safe for drafts, notes, and confidential documents.
+          </p>
+
+          <h3>What Each Metric Measures</h3>
+          <div class="feature-list">
+            <div class="feature-list-item">
+              <strong>Words &amp; Characters</strong>
+              <span>Counts separated word tokens accurately even with extra spaces or line breaks, alongside total character counts both including and excluding whitespace.</span>
+            </div>
+            <div class="feature-list-item">
+              <strong>Sentences &amp; Paragraphs</strong>
+              <span>Detects sentence boundaries cleanly (without splitting decimal numbers) and counts non-empty paragraphs across single or multiple line breaks.</span>
+            </div>
+            <div class="feature-list-item">
+              <strong>Estimated Reading Time</strong>
+              <span>Calculated using a standard silent reading speed of approximately 200 words per minute so you can gauge article length for readers.</span>
+            </div>
+            <div class="feature-list-item">
+              <strong>Estimated Speaking Time</strong>
+              <span>Calculated at an average presentation pace of 130 words per minute to help time speeches, podcasts, and video scripts.</span>
+            </div>
+          </div>
+
+          <h3>Helpful Guides &amp; Related Tools</h3>
+          <p>
+            Need a quick character cap check or reading speed adjustments? Switch to our <a class="inline-link" href="character-counter.html">Character Counter</a>, <a class="inline-link" href="reading-time-calculator.html">Reading Time Calculator</a>, or <a class="inline-link" href="remove-extra-spaces.html">Remove Extra Spaces</a> tool. You can also explore <a class="inline-link" href="../guides/how-to-count-words.html">how to count words in a text</a>, <a class="inline-link" href="../guides/word-count-vs-character-count.html">word count vs character count</a>, <a class="inline-link" href="../guides/how-many-words-should-an-essay-have.html">how many words an essay should have</a>, and <a class="inline-link" href="../guides/why-word-count-matters-in-writing.html">why word count matters in writing</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Answers to common questions about how words, characters, and reading times are calculated.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Is my text saved or sent to a server?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. Everything runs locally inside your browser. Your text never leaves your device, and nothing is uploaded, logged, or stored on a backend server.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How are multiple spaces and blank lines handled?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Extra spaces, tabs, and repeated line breaks do not inflate the word or paragraph counts. Only non-whitespace word groups count as words, and blank lines between paragraphs are ignored when counting paragraphs.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>What is the difference between characters with and without spaces?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Characters (with spaces) counts every character in your text including spaces and line breaks, which matches limits used by social platforms and SEO meta tags. Characters (no spaces) excludes all whitespace characters.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How are reading time and speaking time estimated?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Reading time uses an average silent reading pace of 200 words per minute, while speaking time uses an average spoken presentation pace of 130 words per minute. Actual times can vary depending on topic complexity and delivery speed.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Can I download my text after checking the counts?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. Click the "Download .txt" button below the editor to save your current text directly to your device as a plain UTF-8 text file, or use "Copy text" to copy it to your clipboard.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="28" height="28">
+            <span>TextTools Hub</span>
+          </a>
+          <p class="footer-brand-desc">Free Online Text Tools to Make Your Work Easier.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav-list">
+            <li><a class="footer-link" href="../about.html">About</a></li>
+            <li><a class="footer-link" href="../contact.html">Contact</a></li>
+            <li><a class="footer-link" href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a class="footer-link" href="../terms-and-conditions.html">Terms and Conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> TextTools Hub. All rights reserved.</p>
+        <p>Browser-based text utilities with no account required.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

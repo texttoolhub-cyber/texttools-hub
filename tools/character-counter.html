@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online Character Counter &amp; Limit Checker — TextTools Hub</title>
+  <meta name="description" content="Count characters with and without spaces, letters, digits, spaces, and lines instantly in your browser, with Unicode emoji support and custom limit tracking.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/character-counter.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What counts as a character?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every visible letter, number, punctuation mark, symbol, emoji, space, and line break counts as one character. This tool uses Unicode grapheme segmentation so multi-code-point emojis and accented letters are counted as single visible characters rather than multiple UTF-16 units."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are spaces included in the character count?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the primary Characters (with spaces) counter and the Character Limit Tracker include spaces, tabs, and line breaks because platforms like social networks, SMS, and SEO fields count whitespace toward their limits."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I count characters without spaces?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simply check the Characters (without spaces) card right next to the main counter. It updates automatically as you type and excludes all spaces, tabs, and line breaks from the total."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I set my own character limit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can select one of the quick presets (50, 100, 150, 160, or 280 characters) or click Custom and type any positive number into the Limit box. You can change the limit at any time while editing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my text stored or uploaded anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All character counting, limit tracking, clipboard copying, and .txt downloads happen locally in your browser. Your text is never uploaded to a server or saved to a database."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="TextTools Hub Home">
+        <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="32" height="32">
+        <span>TextTools Hub</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../index.html#popular-tools">Free Tools</a></li>
+          <li><a class="nav-link" href="../guides.html">Guides</a></li>
+          <li><a class="nav-link" href="../about.html">About</a></li>
+          <li><a class="nav-link" href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tool-page-banner" aria-labelledby="character-counter-heading">
+      <div class="container">
+        <h1 id="character-counter-heading" class="page-title">Character Counter</h1>
+        <p class="page-subtitle">
+          Measure exact character counts with and without spaces, inspect letters, numbers, spaces, and lines, and track custom character limits—processed privately in your browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-workspace-section" aria-label="Character Counter Tool">
+      <div class="container">
+        <div class="tool-workspace">
+          <!-- Live Character & Structural Statistics -->
+          <div id="cc-stats" class="tool-stats-grid tool-stats-grid--six" aria-live="polite" aria-atomic="true">
+            <div class="stat-card stat-card--primary">
+              <span id="cc-chars-with-spaces" class="stat-value">0</span>
+              <span class="stat-label">Characters (with spaces)</span>
+            </div>
+            <div class="stat-card">
+              <span id="cc-chars-no-spaces" class="stat-value">0</span>
+              <span class="stat-label">Characters (without spaces)</span>
+            </div>
+            <div class="stat-card">
+              <span id="cc-letters" class="stat-value">0</span>
+              <span class="stat-label">Letters</span>
+            </div>
+            <div class="stat-card">
+              <span id="cc-numbers" class="stat-value">0</span>
+              <span class="stat-label">Numbers</span>
+            </div>
+            <div class="stat-card">
+              <span id="cc-spaces" class="stat-value">0</span>
+              <span class="stat-label">Spaces</span>
+            </div>
+            <div class="stat-card">
+              <span id="cc-lines" class="stat-value">0</span>
+              <span class="stat-label">Lines</span>
+            </div>
+          </div>
+
+          <!-- Custom Character Limit Tracker -->
+          <div class="limit-card" role="region" aria-labelledby="cc-limit-heading">
+            <div class="limit-header">
+              <div class="limit-title-row">
+                <h2 id="cc-limit-heading" class="limit-title">Character Limit Tracker</h2>
+                <span id="cc-limit-summary" class="limit-summary">0 / 280 characters</span>
+              </div>
+
+              <div class="limit-controls">
+                <div class="limit-presets" role="group" aria-label="Character limit presets">
+                  <button type="button" class="limit-preset-btn" data-limit="50" aria-pressed="false">50 chars</button>
+                  <button type="button" class="limit-preset-btn" data-limit="100" aria-pressed="false">100 chars</button>
+                  <button type="button" class="limit-preset-btn" data-limit="150" aria-pressed="false">150 chars</button>
+                  <button type="button" class="limit-preset-btn" data-limit="160" aria-pressed="false">160 chars</button>
+                  <button type="button" class="limit-preset-btn is-active" data-limit="280" aria-pressed="true">280 chars</button>
+                  <button type="button" class="limit-preset-btn" data-limit="custom" aria-pressed="false">Custom</button>
+                </div>
+
+                <div class="limit-custom-group">
+                  <label class="limit-custom-label" for="cc-limit-input">Limit:</label>
+                  <input
+                    type="number"
+                    id="cc-limit-input"
+                    class="limit-custom-input"
+                    min="1"
+                    max="1000000"
+                    step="1"
+                    value="280"
+                    inputmode="numeric"
+                    aria-label="Custom character limit"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div
+              id="cc-limit-track"
+              class="limit-progress-track"
+              role="progressbar"
+              aria-label="Character limit progress"
+              aria-valuemin="0"
+              aria-valuemax="280"
+              aria-valuenow="0"
+            >
+              <div id="cc-limit-fill" class="limit-progress-fill"></div>
+            </div>
+
+            <div class="limit-meta-row" aria-live="polite">
+              <span id="cc-limit-remaining" class="limit-remaining">280 characters remaining</span>
+              <span id="cc-limit-percent" class="counter-hint">0% used</span>
+            </div>
+
+            <p id="cc-limit-warning" class="limit-warning-banner" role="alert" hidden></p>
+          </div>
+
+          <!-- Text Input Area & Action Buttons -->
+          <div class="tool-editor-card">
+            <div class="counter-toolbar">
+              <label class="counter-label" for="cc-input">Enter or paste your text</label>
+              <span class="counter-hint">Unicode &amp; emoji accurate — processed locally</span>
+            </div>
+
+            <textarea
+              id="cc-input"
+              class="counter-textarea tool-textarea"
+              placeholder="Type or paste titles, meta descriptions, social posts, SMS messages, or international text here..."
+              rows="10"
+              aria-describedby="cc-stats cc-limit-summary cc-status"
+            ></textarea>
+
+            <div class="tool-actions-bar">
+              <p id="cc-status" class="tool-status" role="status" aria-live="polite"></p>
+
+              <div class="tool-buttons">
+                <button type="button" id="cc-copy-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy text
+                </button>
+
+                <button type="button" id="cc-download-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Download .txt
+                </button>
+
+                <button type="button" id="cc-clear-btn" class="btn btn-primary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational Content -->
+    <section class="section section-muted" aria-labelledby="how-char-counter-works">
+      <div class="container">
+        <div class="article-content">
+          <h2 id="how-char-counter-works">How the Character Counter Works</h2>
+          <p>
+            Accurate character counting matters whenever space is constrained—from search engine snippets and form inputs to social posts and SMS alerts. As you type or edit text above, this tool splits your input into visible Unicode grapheme clusters so accented letters, international scripts, and complex emojis are each counted accurately as single characters rather than raw UTF-16 code units.
+          </p>
+          <p>
+            Understanding both <strong>characters with spaces</strong> and <strong>characters without spaces</strong> helps you adapt to different rules. Most digital platforms—including social media networks, SMS gateways, and SEO title/description fields—enforce limits based on characters with spaces, because whitespace takes up real display or byte space. By contrast, certain academic guidelines, translation quotes, and editorial briefs measure characters without spaces to evaluate pure written content.
+          </p>
+          <p>
+            <strong>Why character limits matter:</strong> Staying within recommended character thresholds prevents search engines from truncating headlines, avoids splitting SMS messages into multiple billable segments, and keeps form fields clean without unexpected cutoffs. Using the <strong>Custom Character Limit</strong> tracker, you can pick a quick preset (50, 100, 150, 160, or 280 characters) or enter any custom number to watch the progress bar, remaining character count, and instant limit warning update as you write.
+          </p>
+
+          <h3>Key Metrics &amp; Common Uses</h3>
+          <div class="feature-list">
+            <div class="feature-list-item">
+              <strong>Characters With Spaces</strong>
+              <span>Measures every visible character including spaces, tabs, punctuation, emojis, and line breaks—ideal for SEO meta descriptions (150–160 chars), page titles (50–60 chars), SMS (160 chars), and social posts (280 chars).</span>
+            </div>
+            <div class="feature-list-item">
+              <strong>Characters Without Spaces</strong>
+              <span>Excludes all whitespace characters so writers, translators, and students can check dense character volume independently of spacing or formatting.</span>
+            </div>
+            <div class="feature-list-item">
+              <strong>Letters, Numbers, Spaces &amp; Lines</strong>
+              <span>Breaks down alphabetic characters across Unicode scripts, numeric digits, space characters, and line count for clean data validation and form testing.</span>
+            </div>
+            <div class="feature-list-item">
+              <strong>Custom Limit &amp; Progress Bar</strong>
+              <span>Compare your live count against preset targets or any custom limit, with visual progress feedback, remaining character readout, and an immediate alert when exceeded.</span>
+            </div>
+          </div>
+
+          <h3>Helpful Guides &amp; Related Tools</h3>
+          <p>
+            Checking word totals, reading duration, or heading capitalization alongside character limits? Use our <a class="inline-link" href="word-counter.html">Word Counter</a>, <a class="inline-link" href="reading-time-calculator.html">Reading Time Calculator</a>, or <a class="inline-link" href="case-converter.html">Case Converter</a>, and read <a class="inline-link" href="../guides/word-count-vs-character-count.html">word count vs character count</a>, <a class="inline-link" href="../guides/how-to-count-words.html">how to count words in a text</a>, or <a class="inline-link" href="../guides/why-word-count-matters-in-writing.html">why word count matters in writing</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" aria-labelledby="cc-faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="cc-faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Common questions about character counting, Unicode handling, and custom limits.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>What counts as a character?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Every visible letter, number, punctuation mark, symbol, emoji, space, and line break counts as one character. This tool uses Unicode grapheme segmentation so multi-code-point emojis (such as family emojis or skin-tone variants) and accented letters are counted as single visible characters rather than multiple UTF-16 units.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Are spaces included in the character count?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes, the primary <strong>Characters (with spaces)</strong> counter and the Character Limit Tracker include spaces, tabs, and line breaks because platforms like social networks, SMS, and SEO fields count whitespace toward their limits.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How do I count characters without spaces?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Simply check the <strong>Characters (without spaces)</strong> card right next to the main counter. It updates automatically as you type and excludes all spaces, tabs, and line breaks from the total.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Can I set my own character limit?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. You can select one of the quick presets (50, 100, 150, 160, or 280 characters) or click <strong>Custom</strong> and type any positive number into the Limit box. You can change the limit at any time while editing.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Is my text stored or uploaded anywhere?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. All character counting, limit tracking, clipboard copying, and <code>.txt</code> downloads happen locally in your browser. Your text is never uploaded to a server or saved to a database.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="28" height="28">
+            <span>TextTools Hub</span>
+          </a>
+          <p class="footer-brand-desc">Free Online Text Tools to Make Your Work Easier.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav-list">
+            <li><a class="footer-link" href="../about.html">About</a></li>
+            <li><a class="footer-link" href="../contact.html">Contact</a></li>
+            <li><a class="footer-link" href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a class="footer-link" href="../terms-and-conditions.html">Terms and Conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> TextTools Hub. All rights reserved.</p>
+        <p>Browser-based text utilities with no account required.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — TextTools Hub</title>
+  <meta name="description" content="Contact TextTools Hub with questions, feedback, bug reports, tool suggestions, or privacy inquiries.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="TextTools Hub Home">
+        <img class="brand-mark" src="assets/images/favicon.svg" alt="" width="32" height="32">
+        <span>TextTools Hub</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="index.html#popular-tools">Free Tools</a></li>
+          <li><a class="nav-link" href="guides.html">Guides</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tool-page-banner" aria-labelledby="contact-heading">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb-list">
+            <li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Contact</span></li>
+          </ol>
+        </nav>
+
+        <h1 id="contact-heading" class="page-title">Contact Us</h1>
+        <p class="page-subtitle">
+          Welcome to TextTools Hub. Use the guidance and form below for questions, feedback, bug reports, or ideas for new browser-based text utilities.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Contact information and inquiry form">
+      <div class="container">
+        <div class="contact-layout">
+          <!-- Left Column: Welcome, Reasons to Reach Out, Instructions -->
+          <div class="contact-info-stack">
+            <article class="prose-card">
+              <h2>Why Contact TextTools Hub?</h2>
+              <p>
+                Feedback from visitors helps keep our text utilities accurate, accessible, and easy to use. You might reach out to:
+              </p>
+              <ul class="contact-reasons-list">
+                <li><strong>Report a tool issue:</strong> Let us know if a counter, formatter, or browser shortcut behaves unexpectedly.</li>
+                <li><strong>Suggest a new text utility:</strong> Share ideas for additional browser-based text tools that would save you time.</li>
+                <li><strong>Ask about guides or usage:</strong> Request clarification on any step in our <a class="inline-link" href="guides.html">Guides</a> section.</li>
+                <li><strong>Privacy &amp; policy inquiries:</strong> Ask questions related to our <a class="inline-link" href="privacy-policy.html">Privacy Policy</a> or <a class="inline-link" href="terms-and-conditions.html">Terms and Conditions</a>.</li>
+              </ul>
+            </article>
+
+            <article class="prose-card">
+              <h2>Instructions for Submitting Inquiries</h2>
+              <p>
+                To help make your inquiry easy to review:
+              </p>
+              <ul class="contact-reasons-list">
+                <li>Enter your name and a valid email address where a reply can be sent.</li>
+                <li>Write a concise subject summarizing your question, suggestion, or issue.</li>
+                <li>If reporting a bug, mention the tool name (for example, <a class="inline-link" href="tools/word-counter.html">Word Counter</a> or <a class="inline-link" href="tools/remove-extra-spaces.html">Remove Extra Spaces</a>), your browser, and the steps to reproduce it.</li>
+                <li>Do not include sensitive passwords or confidential personal records in your message.</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Right Column: Accessible Contact Form -->
+          <div class="prose-card" role="region" aria-labelledby="contact-form-heading">
+            <h2 id="contact-form-heading">Send an Inquiry</h2>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <input
+                type="checkbox"
+                id="contact-botcheck"
+                name="botcheck"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+                hidden
+              >
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label class="form-label" for="contact-name">
+                    Name <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    class="form-input"
+                    autocomplete="name"
+                    placeholder="Your name"
+                    required
+                    aria-required="true"
+                    aria-invalid="false"
+                    aria-describedby="error-name"
+                  >
+                  <p id="error-name" class="form-error" role="alert" hidden></p>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="contact-email">
+                    Email address <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    class="form-input"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    required
+                    aria-required="true"
+                    aria-invalid="false"
+                    aria-describedby="error-email"
+                  >
+                  <p id="error-email" class="form-error" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="contact-subject">
+                  Subject <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="contact-subject"
+                  name="subject"
+                  class="form-input"
+                  placeholder="Brief topic of your message"
+                  required
+                  aria-required="true"
+                  aria-invalid="false"
+                  aria-describedby="error-subject"
+                >
+                <p id="error-subject" class="form-error" role="alert" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="contact-message">
+                  Message <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  class="form-textarea"
+                  placeholder="Write your question, feedback, or tool suggestion here..."
+                  rows="5"
+                  required
+                  aria-required="true"
+                  aria-invalid="false"
+                  aria-describedby="error-message"
+                ></textarea>
+                <p id="error-message" class="form-error" role="alert" hidden></p>
+              </div>
+
+              <div
+                id="contact-feedback"
+                class="form-feedback"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+
+              <div class="form-actions">
+                <button type="submit" id="contact-submit-btn" class="btn btn-primary">
+                  Submit Inquiry
+                </button>
+                <a class="btn btn-secondary" href="index.html#popular-tools">Browse Free Tools</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="index.html">
+            <img class="brand-mark" src="assets/images/favicon.svg" alt="" width="28" height="28">
+            <span>TextTools Hub</span>
+          </a>
+          <p class="footer-brand-desc">Free Online Text Tools to Make Your Work Easier.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav-list">
+            <li><a class="footer-link" href="about.html">About</a></li>
+            <li><a class="footer-link" href="contact.html">Contact</a></li>
+            <li><a class="footer-link" href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a class="footer-link" href="terms-and-conditions.html">Terms and Conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> TextTools Hub. All rights reserved.</p>
+        <p>Browser-based text utilities with no account required.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

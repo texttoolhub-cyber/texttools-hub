@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading Time Calculator &amp; Speaking Time Estimator — TextTools Hub</title>
+  <meta name="description" content="Calculate estimated reading time in minutes and seconds, speaking time, word count, and character count with adjustable WPM speeds. Free and browser-based.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/reading-time-calculator.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is estimated reading time calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reading time is calculated by dividing your total word count by the selected reading speed in words per minute (WPM), then converting that duration into minutes and seconds. For example, 300 words at 200 WPM equals 1.5 minutes, displayed as 1 min 30 sec."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What reading speed should I choose?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "200 WPM is a reliable default for general web articles and essays. Choose 150 WPM for dense technical or educational material, 250–300 WPM for light conversational reading, or select Custom to test any specific pace."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is speaking time longer than silent reading time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reading aloud requires articulating every syllable and pausing for clarity and breath, averaging roughly 130 WPM compared to 200 WPM or more for silent reading."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I copy or download the reading time statistics?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use Copy statistics to copy a formatted summary of your word count, character count, reading speed, reading time, and speaking time, or click Download results to save the report and analyzed text as a .txt file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my text uploaded or saved when using the Reading Time Calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All word counting, character counting, and time calculations take place locally inside your web browser. Nothing is sent to external servers or stored in any database."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="TextTools Hub Home">
+        <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="32" height="32">
+        <span>TextTools Hub</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../index.html#popular-tools">Free Tools</a></li>
+          <li><a class="nav-link" href="../guides.html">Guides</a></li>
+          <li><a class="nav-link" href="../about.html">About</a></li>
+          <li><a class="nav-link" href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tool-page-banner" aria-labelledby="reading-time-heading">
+      <div class="container">
+        <h1 id="reading-time-heading" class="page-title">Reading Time Calculator</h1>
+        <p class="page-subtitle">
+          Estimate how long it takes to read or speak your article, essay, or script with adjustable words-per-minute speeds—calculated locally in your browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-workspace-section" aria-label="Reading Time Calculator Tool">
+      <div class="container">
+        <div class="tool-workspace">
+          <!-- Live Results Grid -->
+          <div id="rtc-stats" class="tool-stats-grid tool-stats-grid--four" aria-live="polite" aria-atomic="true">
+            <div class="stat-card stat-card--primary">
+              <span id="rtc-reading-time" class="stat-value stat-value--text">0 min 0 sec</span>
+              <span class="stat-label">Estimated Reading Time</span>
+              <span id="rtc-reading-pace-label" class="stat-sublabel">at 200 WPM</span>
+            </div>
+            <div class="stat-card">
+              <span id="rtc-speaking-time" class="stat-value stat-value--text">0 min 0 sec</span>
+              <span class="stat-label">Estimated Speaking Time</span>
+              <span class="stat-sublabel">at 130 WPM</span>
+            </div>
+            <div class="stat-card">
+              <span id="rtc-words" class="stat-value">0</span>
+              <span class="stat-label">Words</span>
+            </div>
+            <div class="stat-card">
+              <span id="rtc-chars" class="stat-value">0</span>
+              <span class="stat-label">Characters</span>
+            </div>
+          </div>
+
+          <!-- Reading Speed Controls -->
+          <div class="limit-card" role="region" aria-labelledby="rtc-speed-heading">
+            <div class="limit-header" style="margin-bottom: 0;">
+              <div class="limit-title-row">
+                <h2 id="rtc-speed-heading" class="limit-title">Reading Speed (Words Per Minute)</h2>
+                <span id="rtc-speed-display" class="limit-summary">200 WPM</span>
+              </div>
+
+              <div class="limit-controls">
+                <div class="limit-presets" role="group" aria-label="Reading speed presets">
+                  <button type="button" class="limit-preset-btn" data-wpm="150" aria-pressed="false">150 WPM</button>
+                  <button type="button" class="limit-preset-btn is-active" data-wpm="200" aria-pressed="true">200 WPM</button>
+                  <button type="button" class="limit-preset-btn" data-wpm="250" aria-pressed="false">250 WPM</button>
+                  <button type="button" class="limit-preset-btn" data-wpm="300" aria-pressed="false">300 WPM</button>
+                  <button type="button" class="limit-preset-btn" data-wpm="custom" aria-pressed="false">Custom</button>
+                </div>
+
+                <div class="limit-custom-group">
+                  <label class="limit-custom-label" for="rtc-wpm-input">WPM:</label>
+                  <input
+                    type="number"
+                    id="rtc-wpm-input"
+                    class="limit-custom-input"
+                    min="1"
+                    max="2000"
+                    step="1"
+                    value="200"
+                    inputmode="numeric"
+                    aria-label="Custom reading speed in words per minute"
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Text Editor & Actions -->
+          <div class="tool-editor-card">
+            <div class="counter-toolbar">
+              <label class="counter-label" for="rtc-input">Enter or paste your text</label>
+              <span class="counter-hint">Instant local calculation — never uploaded</span>
+            </div>
+
+            <textarea
+              id="rtc-input"
+              class="counter-textarea tool-textarea"
+              placeholder="Paste your blog post, article, newsletter, presentation notes, or speech script here..."
+              rows="10"
+              aria-describedby="rtc-stats rtc-speed-display rtc-status"
+            ></textarea>
+
+            <div class="tool-actions-bar">
+              <p id="rtc-status" class="tool-status" role="status" aria-live="polite"></p>
+
+              <div class="tool-buttons">
+                <button type="button" id="rtc-copy-stats-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy statistics
+                </button>
+
+                <button type="button" id="rtc-download-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Download results
+                </button>
+
+                <button type="button" id="rtc-clear-btn" class="btn btn-primary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                  Clear text
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational / SEO Content -->
+    <section class="section section-muted" aria-labelledby="how-rtc-works">
+      <div class="container">
+        <div class="article-content">
+          <h2 id="how-rtc-works">How the Reading Time Calculator Works</h2>
+          <p>
+            The TextTools Hub Reading Time Calculator estimates how long an audience will spend reading or listening to your draft. As you type or paste text, the tool counts every separated word and divides that total by your selected reading speed in words per minute (WPM), converting the result directly into minutes and seconds.
+          </p>
+          <p>
+            Alongside silent reading time, the calculator also computes an estimated speaking time at a steady presentation pace of 130 WPM, plus live word and character counts. If you want deeper structural stats such as sentences and paragraphs, check our <a class="inline-link" href="word-counter.html">Word Counter</a>, or verify exact character limits with the <a class="inline-link" href="character-counter.html">Character Counter</a>.
+          </p>
+
+          <div class="section-subblock">
+            <h2>Why Reading Time Matters</h2>
+            <p>
+              Adding an accurate reading time badge to articles, newsletters, and help documentation sets clear expectations for visitors before they commit to reading. When readers know an article takes three minutes rather than fifteen, they are more likely to start and finish it.
+            </p>
+            <p>
+              For speakers, educators, and video creators, checking speaking time before recording or stepping on stage prevents scripts from running too long and helps pace slides cleanly.
+            </p>
+          </div>
+
+          <div class="section-subblock">
+            <h2>Average Reading Speed Explained</h2>
+            <p>
+              Adult silent reading speeds typically fall between 180 and 250 words per minute depending on familiarity with the topic, formatting, and screen size. Lower speeds such as <strong>150 WPM</strong> reflect careful, technical, or instructional reading, while <strong>250 to 300 WPM</strong> represent experienced fast readers or light skimming.
+            </p>
+            <p>
+              Speaking aloud is naturally slower than silent reading because pronunciation, breathing, and natural pauses take extra time. Most presentations, podcasts, and voiceovers average around 120 to 140 words per minute, which is why this tool estimates speaking time at 130 WPM.
+            </p>
+          </div>
+
+          <div class="section-subblock">
+            <h2>Reading Time for Different Content Types</h2>
+            <p>
+              Use these general benchmarks alongside the preset WPM buttons above to match your target audience:
+            </p>
+
+            <div class="feature-list">
+              <div class="feature-list-item">
+                <h3>Blog Posts &amp; Newsletters (200–250 WPM)</h3>
+                <span>A 1,000-word article typically takes about 4 to 5 minutes to read. Keep paragraphs concise so readers maintain steady momentum.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Technical Guides &amp; Documentation (150 WPM)</h3>
+                <span>Code examples, unfamiliar terminology, and step-by-step instructions slow readers down—use the 150 WPM preset for realistic estimates.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Speeches, Podcasts &amp; Video Scripts (130 WPM)</h3>
+                <span>A 650-word script generally takes about 5 minutes to deliver clearly aloud without rushing.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Short Updates &amp; Social Snippets (250–300 WPM)</h3>
+                <span>Quick announcements and summaries are read in seconds; pair this tool with our <a class="inline-link" href="character-counter.html">Character Counter</a> to keep copy within platform caps.</span>
+              </div>
+            </div>
+
+            <h3>Helpful Reading &amp; Writing Guides</h3>
+            <p>
+              Want to see worked WPM formulas or learn how length affects clarity? Read our complete guide on <a class="inline-link" href="../guides/how-to-calculate-reading-time.html">how to calculate reading time</a>, explore <a class="inline-link" href="../guides/why-word-count-matters-in-writing.html">why word count matters in writing</a>, and check <a class="inline-link" href="../guides/how-to-write-clear-readable-text.html">how to write clear and readable text</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" aria-labelledby="rtc-faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="rtc-faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Common questions about reading time formulas, words per minute settings, and speaking estimates.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How is estimated reading time calculated?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Reading time is calculated by dividing your total word count by the selected reading speed in words per minute (WPM), then converting that duration into minutes and seconds. For example, 300 words at 200 WPM equals 1.5 minutes, displayed as 1 min 30 sec.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>What reading speed should I choose?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <strong>200 WPM</strong> is a reliable default for general web articles and essays. Choose <strong>150 WPM</strong> for dense technical or educational material, <strong>250–300 WPM</strong> for light conversational reading, or select <strong>Custom</strong> to test any specific pace.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Why is speaking time longer than silent reading time?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Reading aloud requires articulating every syllable and pausing for clarity and breath, averaging roughly 130 WPM compared to 200 WPM or more for silent reading.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Can I copy or download the reading time statistics?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. Use <strong>Copy statistics</strong> to copy a formatted summary of your word count, character count, reading speed, reading time, and speaking time, or click <strong>Download results</strong> to save the report and analyzed text as a <code>.txt</code> file.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Is my text uploaded or saved when using the Reading Time Calculator?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. All word counting, character counting, and time calculations take place locally inside your web browser. Nothing is sent to external servers or stored in any database.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="28" height="28">
+            <span>TextTools Hub</span>
+          </a>
+          <p class="footer-brand-desc">Free Online Text Tools to Make Your Work Easier.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav-list">
+            <li><a class="footer-link" href="../about.html">About</a></li>
+            <li><a class="footer-link" href="../contact.html">Contact</a></li>
+            <li><a class="footer-link" href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a class="footer-link" href="../terms-and-conditions.html">Terms and Conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> TextTools Hub. All rights reserved.</p>
+        <p>Browser-based text utilities with no account required.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

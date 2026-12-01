@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Converter — Free Online Text Case Tool — TextTools Hub</title>
+  <meta name="description" content="Convert text between UPPERCASE, lowercase, Title Case, Sentence case, Capitalized Case, and alternating case instantly in your browser—free and private.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/case-converter.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between Title Case and Capitalized Case?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Capitalized Case capitalizes the first letter of every single word (including short words like Of, And, and The). Title Case follows editorial headline conventions by keeping short connecting words lowercase when they appear in the middle of a title, while capitalizing major words plus the first and last words."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Sentence case handle multiple sentences and line breaks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sentence case lowercases your text and then capitalizes the first letter at the start of the text, after sentence-ending punctuation (., !, ?), and at the beginning of each new line—while leaving decimal numbers like 3.14 untouched."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the Case Converter support accented and international characters?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All conversions use Unicode-aware case mapping and grapheme segmentation, so accented characters and non-Latin alphabets convert cleanly without corrupting symbols or emojis."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I copy or download the converted text?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click Copy Text to copy the converted output directly to your clipboard with an on-screen confirmation message, or click Download Text to save the converted result as a UTF-8 .txt file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my text sent to any server when converting cases?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All text conversions, word and character counts, clipboard actions, and file downloads execute completely locally in your browser. Your text never leaves your device."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="TextTools Hub Home">
+        <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="32" height="32">
+        <span>TextTools Hub</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../index.html#popular-tools">Free Tools</a></li>
+          <li><a class="nav-link" href="../guides.html">Guides</a></li>
+          <li><a class="nav-link" href="../about.html">About</a></li>
+          <li><a class="nav-link" href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tool-page-banner" aria-labelledby="case-converter-heading">
+      <div class="container">
+        <h1 id="case-converter-heading" class="page-title">Case Converter</h1>
+        <p class="page-subtitle">
+          Transform text between UPPERCASE, lowercase, Title Case, Sentence case, Capitalized Case, and aLtErNaTiNg CaSe instantly inside your browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-workspace-section" aria-label="Case Converter Tool">
+      <div class="container">
+        <div class="tool-workspace">
+          <!-- Live Word & Character Stats -->
+          <div id="case-stats" class="tool-stats-grid tool-stats-grid--four" aria-live="polite" aria-atomic="true">
+            <div class="stat-card stat-card--primary">
+              <span id="case-words" class="stat-value">0</span>
+              <span class="stat-label">Words</span>
+            </div>
+            <div class="stat-card">
+              <span id="case-chars" class="stat-value">0</span>
+              <span class="stat-label">Characters</span>
+            </div>
+            <div class="stat-card">
+              <span id="case-chars-no-spaces" class="stat-value">0</span>
+              <span class="stat-label">Characters (no spaces)</span>
+            </div>
+            <div class="stat-card">
+              <span id="case-lines" class="stat-value">0</span>
+              <span class="stat-label">Lines</span>
+            </div>
+          </div>
+
+          <!-- Conversion Mode Selector -->
+          <div class="case-controls-card" role="region" aria-labelledby="case-modes-label">
+            <div class="case-controls-header">
+              <span id="case-modes-label" class="counter-label">Choose Case Format</span>
+              <span class="counter-hint">Active mode: <strong id="case-active-mode">UPPERCASE</strong></span>
+            </div>
+
+            <div class="case-buttons-grid" role="group" aria-label="Text case conversion options">
+              <button type="button" class="case-mode-btn is-active" data-mode="uppercase" aria-pressed="true">UPPERCASE</button>
+              <button type="button" class="case-mode-btn" data-mode="lowercase" aria-pressed="false">lowercase</button>
+              <button type="button" class="case-mode-btn" data-mode="title" aria-pressed="false">Title Case</button>
+              <button type="button" class="case-mode-btn" data-mode="sentence" aria-pressed="false">Sentence case</button>
+              <button type="button" class="case-mode-btn" data-mode="capitalized" aria-pressed="false">Capitalized Case</button>
+              <button type="button" class="case-mode-btn" data-mode="alternating" aria-pressed="false">aLtErNaTiNg CaSe</button>
+            </div>
+          </div>
+
+          <!-- Input & Output Panes -->
+          <div class="tool-editor-card">
+            <div class="case-panes">
+              <div>
+                <div class="counter-toolbar">
+                  <label class="counter-label" for="case-input">Original Text</label>
+                  <span class="counter-hint">Updates output live</span>
+                </div>
+                <textarea
+                  id="case-input"
+                  class="counter-textarea case-textarea"
+                  placeholder="Type or paste text here to convert its capitalization..."
+                  rows="8"
+                  aria-describedby="case-stats case-active-mode"
+                ></textarea>
+              </div>
+
+              <div>
+                <div class="counter-toolbar">
+                  <label class="counter-label" for="case-output">Converted Text</label>
+                  <span class="counter-hint">Ready to copy or download</span>
+                </div>
+                <textarea
+                  id="case-output"
+                  class="counter-textarea case-textarea case-output-textarea"
+                  placeholder="Converted text will appear here automatically..."
+                  rows="8"
+                  readonly
+                  aria-live="polite"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="tool-actions-bar">
+              <p id="case-status" class="tool-status" role="status" aria-live="polite"></p>
+
+              <div class="tool-buttons">
+                <button type="button" id="case-copy-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy Text
+                </button>
+
+                <button type="button" id="case-download-btn" class="btn btn-secondary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Download Text
+                </button>
+
+                <button type="button" id="case-clear-btn" class="btn btn-primary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                  Clear All
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational / SEO Content -->
+    <section class="section section-muted" aria-labelledby="how-case-converter-works">
+      <div class="container">
+        <div class="article-content">
+          <h2 id="how-case-converter-works">How the Case Converter Works</h2>
+          <p>
+            The TextTools Hub Case Converter reformats capitalization instantly inside your browser without uploading your content to any server. Type or paste your text into the Original Text field, select any of the six case formats above, and watch the Converted Text panel update immediately alongside live word and character statistics.
+          </p>
+          <p>
+            Because the converter handles Unicode characters and accented letters properly, international text such as <em>café</em>, <em>naïve</em>, <em>über</em>, or Cyrillic and Greek words transforms accurately without breaking diacritics or punctuation. When you need to verify exact headline or snippet lengths afterward, pair your converted text with our <a class="inline-link" href="character-counter.html">Character Counter</a> or <a class="inline-link" href="word-counter.html">Word Counter</a>.
+          </p>
+
+          <div class="section-subblock">
+            <h2>What Are the Different Text Cases?</h2>
+            <p>
+              Different documents, interfaces, and style guides call for specific capitalization rules. Here is how each mode formats your text:
+            </p>
+
+            <div class="feature-list">
+              <div class="feature-list-item">
+                <h3>UPPERCASE</h3>
+                <span>Converts every letter to capital letters (for example, <em>FREE ONLINE TEXT TOOLS</em>). Helpful for labels, warning notices, and acronym-heavy strings.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>lowercase</h3>
+                <span>Changes all letters to small letters (<em>free online text tools</em>). Ideal for normalizing inconsistent database entries, tags, or email lists.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Title Case</h3>
+                <span>Capitalizes major words as well as the first and last words on each line, while keeping short connecting words like <em>and</em>, <em>of</em>, <em>in</em>, and <em>the</em> lowercase in the middle of a headline.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Sentence case</h3>
+                <span>Capitalizes only the first letter of each sentence or new line and converts the remaining letters to lowercase—perfect for fixing paragraphs typed with Caps Lock on.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Capitalized Case</h3>
+                <span>Capitalizes the first letter of every single word regardless of length and lowercases the rest (<em>Free Online Text Tools</em>). Useful for structured headings and product names.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>aLtErNaTiNg CaSe</h3>
+                <span>Alternates smoothly between lowercase and uppercase letters across your text while keeping spaces, numbers, and punctuation intact.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-subblock">
+            <h2>Common Uses of a Case Converter</h2>
+            <h3>Fixing Accidental Caps Lock</h3>
+            <p>
+              Instead of retyping an entire paragraph written with Caps Lock enabled, paste it into the input box and switch to <strong>Sentence case</strong> to restore readable capitalization in one step.
+            </p>
+
+            <h3>Formatting Blog Titles and Headings</h3>
+            <p>
+              Editors and content writers use <strong>Title Case</strong> and <strong>Capitalized Case</strong> to keep article titles, subheadings, and navigation labels consistent before publishing—and often double-check snippet length using the <a class="inline-link" href="character-counter.html">Character Counter</a>.
+            </p>
+
+            <h3>Cleaning Lists and Spreadsheets</h3>
+            <p>
+              Names, product titles, and imported notes often arrive in mixed capitalization. Converting a list to <strong>lowercase</strong> or <strong>Capitalized Case</strong> standardizes entries before sorting or checking draft totals with the <a class="inline-link" href="word-counter.html">Word Counter</a>.
+            </p>
+
+            <h3>Helpful Guides &amp; Related Utilities</h3>
+            <p>
+              For step-by-step formatting advice and case examples, read our guide on <a class="inline-link" href="../guides/how-to-convert-text-uppercase-lowercase.html">how to convert text to uppercase and lowercase</a> and <a class="inline-link" href="../guides/how-to-write-clear-readable-text.html">how to write clear and readable text</a>. Before standardizing casing on copied text, you can also tidy extra whitespace with <a class="inline-link" href="remove-extra-spaces.html">Remove Extra Spaces</a> or strip repeated entries using the <a class="inline-link" href="duplicate-line-remover.html">Duplicate Line Remover</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" aria-labelledby="case-faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="case-faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Answers to common questions about text case formatting, accented letters, and privacy.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>What is the difference between Title Case and Capitalized Case?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <strong>Capitalized Case</strong> capitalizes the first letter of every single word (including short words like <em>Of</em>, <em>And</em>, and <em>The</em>). <strong>Title Case</strong> follows editorial headline conventions by keeping short connecting words lowercase when they appear in the middle of a title, while capitalizing major words plus the first and last words.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How does Sentence case handle multiple sentences and line breaks?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Sentence case lowercases your text and then capitalizes the first letter at the start of the text, after sentence-ending punctuation (<code>.</code>, <code>!</code>, <code>?</code>), and at the beginning of each new line—while leaving decimal numbers like <code>3.14</code> untouched.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Does the Case Converter support accented and international characters?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. All conversions use Unicode-aware case mapping and grapheme segmentation, so accented characters (such as <em>é</em>, <em>ñ</em>, <em>ü</em>, and <em>ç</em>) and non-Latin alphabets convert cleanly without corrupting symbols or emojis.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Can I copy or download the converted text?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. Click <strong>Copy Text</strong> to copy the converted output directly to your clipboard with an on-screen confirmation message, or click <strong>Download Text</strong> to save the converted result as a UTF-8 <code>.txt</code> file.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Is my text sent to any server when converting cases?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. All text conversions, word and character counts, clipboard actions, and file downloads execute completely locally in your browser. Your text never leaves your device.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="28" height="28">
+            <span>TextTools Hub</span>
+          </a>
+          <p class="footer-brand-desc">Free Online Text Tools to Make Your Work Easier.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav-list">
+            <li><a class="footer-link" href="../about.html">About</a></li>
+            <li><a class="footer-link" href="../contact.html">Contact</a></li>
+            <li><a class="footer-link" href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a class="footer-link" href="../terms-and-conditions.html">Terms and Conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> TextTools Hub. All rights reserved.</p>
+        <p>Browser-based text utilities with no account required.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

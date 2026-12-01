@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="TextTools Hub icon">
+  <rect width="64" height="64" rx="14" fill="#2563EB"/>
+  <path d="M18 20h28v5H34.5v21h-5V25H18v-5z" fill="#FFFFFF"/>
+  <rect x="18" y="49" width="28" height="3" rx="1.5" fill="#BFDBFE"/>
+</svg>
