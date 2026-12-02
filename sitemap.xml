@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Production domain is not yet configured for TextTools Hub.
-  Before submitting this sitemap to Google Search Console or other search engines,
-  replace "https://YOUR-DOMAIN.example" with your actual live domain (for example,
-  "https://yourdomain.com"), and ensure your robots.txt references the live sitemap URL.
+  Sitemap for TextTools Hub (https://texttools-hub.pages.dev/).
 
   Excluded from this sitemap: unfinished placeholder guide stubs
   (guides/word-and-character-limits.html,
@@ -11,95 +8,95 @@
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://YOUR-DOMAIN.example/</loc>
+    <loc>https://texttools-hub.pages.dev/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/tools/word-counter.html</loc>
+    <loc>https://texttools-hub.pages.dev/tools/word-counter.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/tools/character-counter.html</loc>
+    <loc>https://texttools-hub.pages.dev/tools/character-counter.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/tools/case-converter.html</loc>
+    <loc>https://texttools-hub.pages.dev/tools/case-converter.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/tools/reading-time-calculator.html</loc>
+    <loc>https://texttools-hub.pages.dev/tools/reading-time-calculator.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/tools/remove-extra-spaces.html</loc>
+    <loc>https://texttools-hub.pages.dev/tools/remove-extra-spaces.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/tools/duplicate-line-remover.html</loc>
+    <loc>https://texttools-hub.pages.dev/tools/duplicate-line-remover.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/tools/typing-speed-test.html</loc>
+    <loc>https://texttools-hub.pages.dev/tools/typing-speed-test.html</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/guides.html</loc>
+    <loc>https://texttools-hub.pages.dev/guides.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/guides/how-to-count-words.html</loc>
+    <loc>https://texttools-hub.pages.dev/guides/how-to-count-words.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/guides/word-count-vs-character-count.html</loc>
+    <loc>https://texttools-hub.pages.dev/guides/word-count-vs-character-count.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/guides/how-to-convert-text-uppercase-lowercase.html</loc>
+    <loc>https://texttools-hub.pages.dev/guides/how-to-convert-text-uppercase-lowercase.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/guides/how-to-calculate-reading-time.html</loc>
+    <loc>https://texttools-hub.pages.dev/guides/how-to-calculate-reading-time.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/guides/how-to-remove-extra-spaces-from-text.html</loc>
+    <loc>https://texttools-hub.pages.dev/guides/how-to-remove-extra-spaces-from-text.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/guides/how-to-remove-duplicate-lines.html</loc>
+    <loc>https://texttools-hub.pages.dev/guides/how-to-remove-duplicate-lines.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/guides/best-ways-to-improve-your-writing.html</loc>
+    <loc>https://texttools-hub.pages.dev/guides/best-ways-to-improve-your-writing.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/guides/how-many-words-should-an-essay-have.html</loc>
+    <loc>https://texttools-hub.pages.dev/guides/how-many-words-should-an-essay-have.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/guides/how-to-write-clear-readable-text.html</loc>
+    <loc>https://texttools-hub.pages.dev/guides/how-to-write-clear-readable-text.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/guides/why-word-count-matters-in-writing.html</loc>
+    <loc>https://texttools-hub.pages.dev/guides/why-word-count-matters-in-writing.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/about.html</loc>
+    <loc>https://texttools-hub.pages.dev/about.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/contact.html</loc>
+    <loc>https://texttools-hub.pages.dev/contact.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/privacy-policy.html</loc>
+    <loc>https://texttools-hub.pages.dev/privacy-policy.html</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN.example/terms-and-conditions.html</loc>
+    <loc>https://texttools-hub.pages.dev/terms-and-conditions.html</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

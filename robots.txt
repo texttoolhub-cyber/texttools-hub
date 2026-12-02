@@ -4,6 +4,5 @@
 User-agent: *
 Allow: /
 
-# Production domain not yet configured.
-# After deploying to your live domain, add the active sitemap URL below:
-# Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
+# Production domain configured for TextTools Hub.
+Sitemap: https://texttools-hub.pages.dev/sitemap.xml

@@ -1,14 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How to Remove Duplicate Lines from Text: A Complete Guide — TextTools Hub</title>
-  <meta name="description" content="Learn how to remove duplicate lines from text manually or online while preserving line order. Covers case-sensitive matching, whitespace trimming, blank lines, and examples.">
+  <meta name="description"
+    content="Learn how to remove duplicate lines from text manually or online while preserving line order. Covers case-sensitive matching, whitespace trimming, blank lines, and examples.">
   <meta property="og:title" content="How to Remove Duplicate Lines from Text: A Complete Guide — TextTools Hub">
-  <meta property="og:description" content="Learn how to remove duplicate lines from text manually or online while preserving line order. Covers case-sensitive matching, whitespace trimming, blank lines, and examples.">
+  <meta property="og:description"
+    content="Learn how to remove duplicate lines from text manually or online while preserving line order. Covers case-sensitive matching, whitespace trimming, blank lines, and examples.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TextTools Hub">
+  <meta property="og:url" content="https://texttools-hub.pages.dev/guides/how-to-remove-duplicate-lines.html">
+  <link rel="canonical" href="https://texttools-hub.pages.dev/guides/how-to-remove-duplicate-lines.html">
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script src="../assets/js/main.js" defer></script>
@@ -75,17 +80,25 @@
     "headline": "How to Remove Duplicate Lines from Text: A Complete Guide",
     "description": "Learn how to remove duplicate lines from text manually or online while preserving line order. Covers case-sensitive matching, whitespace trimming, blank lines, and examples.",
     "datePublished": "2026-11-30",
+    "url": "https://texttools-hub.pages.dev/guides/how-to-remove-duplicate-lines.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://texttools-hub.pages.dev/guides/how-to-remove-duplicate-lines.html"
+    },
     "author": {
       "@type": "Organization",
-      "name": "TextTools Hub"
+      "name": "TextTools Hub",
+      "url": "https://texttools-hub.pages.dev/"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "TextTools Hub"
+      "name": "TextTools Hub",
+      "url": "https://texttools-hub.pages.dev/"
     }
   }
   </script>
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -95,14 +108,10 @@
         <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="32" height="32">
         <span>TextTools Hub</span>
       </a>
-      <button
-        type="button"
-        class="nav-toggle"
-        aria-expanded="false"
-        aria-controls="primary-navigation"
-        aria-label="Toggle navigation menu"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -127,13 +136,15 @@
           <ol class="breadcrumb-list">
             <li class="breadcrumb-item"><a class="breadcrumb-link" href="../index.html">Home</a></li>
             <li class="breadcrumb-item"><a class="breadcrumb-link" href="../guides.html">Guides</a></li>
-            <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">How to Remove Duplicate Lines from Text</span></li>
+            <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">How to Remove Duplicate
+                Lines from Text</span></li>
           </ol>
         </nav>
 
         <h1 id="article6-title" class="page-title">How to Remove Duplicate Lines from Text: A Complete Guide</h1>
         <p class="page-subtitle">
-          Learn how to detect and remove repeated lines while preserving original line order, handling case sensitivity, trimming outer spaces, and avoiding common pitfalls.
+          Learn how to detect and remove repeated lines while preserving original line order, handling case sensitivity,
+          trimming outer spaces, and avoiding common pitfalls.
         </p>
         <div class="article-meta-row">
           <span class="guide-tag" style="margin-bottom: 0;">Data &amp; List Guide</span>
@@ -149,52 +160,66 @@
         <article class="article-body">
           <h2>1. Introduction</h2>
           <p>
-            Knowing <strong>how to remove duplicate lines from text</strong> makes everyday work with lists, exports, and plain-text documents much faster and cleaner. Whenever you merge notes from multiple sources, export tags from a dashboard, or paste entries into a document, repeated lines often slip in unnoticed.
+            Knowing <strong>how to remove duplicate lines from text</strong> makes everyday work with lists, exports,
+            and plain-text documents much faster and cleaner. Whenever you merge notes from multiple sources, export
+            tags from a dashboard, or paste entries into a document, repeated lines often slip in unnoticed.
           </p>
           <p>
-            Left unchecked, duplicate lines bloat documents, distort counts, and cause wasted time when reviewing items one by one. Removing repeated lines keeps every unique entry once so your text stays accurate, concise, and easy to manage.
+            Left unchecked, duplicate lines bloat documents, distort counts, and cause wasted time when reviewing items
+            one by one. Removing repeated lines keeps every unique entry once so your text stays accurate, concise, and
+            easy to manage.
           </p>
 
           <h2>2. What Are Duplicate Lines?</h2>
           <p>
-            <strong>Duplicate lines</strong> are two or more lines in a multi-line text block that contain the exact same content—or equivalent content once differences in capitalization or outer spaces are ignored. Every line break (<code>Enter</code>) defines a separate line.
+            <strong>Duplicate lines</strong> are two or more lines in a multi-line text block that contain the exact
+            same content—or equivalent content once differences in capitalization or outer spaces are ignored. Every
+            line break (<code>Enter</code>) defines a separate line.
           </p>
           <div class="example-box">
             <span class="example-label">Simple Duplicate Lines Example</span>
             <span class="example-code">apple
-banana
-apple
-orange
-banana</span>
+              banana
+              apple
+              orange
+              banana</span>
           </div>
           <p>
-            In the five-line list above, <code>apple</code> appears twice and <code>banana</code> appears twice. Removing the repeated occurrences leaves just three unique items: <code>apple</code>, <code>banana</code>, and <code>orange</code>.
+            In the five-line list above, <code>apple</code> appears twice and <code>banana</code> appears twice.
+            Removing the repeated occurrences leaves just three unique items: <code>apple</code>, <code>banana</code>,
+            and <code>orange</code>.
           </p>
 
           <h2>3. Why Remove Duplicate Lines?</h2>
           <h3>Cleaning Copied Text</h3>
           <p>
-            Copying selections across web pages, chat threads, or PDF handouts frequently introduces repeated headings, repeated footers, or accidentally pasted lines.
+            Copying selections across web pages, chat threads, or PDF handouts frequently introduces repeated headings,
+            repeated footers, or accidentally pasted lines.
           </p>
 
           <h3>Organizing Lists</h3>
           <p>
-            Shopping lists, reading lists, checklists, and brainstorming notes grow quickly; deduplicating keeps every unique item easy to scan without scrolling past repeats.
+            Shopping lists, reading lists, checklists, and brainstorming notes grow quickly; deduplicating keeps every
+            unique item easy to scan without scrolling past repeats.
           </p>
 
           <h3>Removing Repeated Entries</h3>
           <p>
-            Before sharing a list of links, names, or keywords, stripping duplicates ensures no one acts on—or counts—the same entry twice.
+            Before sharing a list of links, names, or keywords, stripping duplicates ensures no one acts on—or
+            counts—the same entry twice.
           </p>
 
           <h3>Preparing Text Data</h3>
           <p>
-            Plain-text lists are often pasted into forms, spreadsheets, or scripts. Clean, unique lines prevent duplicate rows and complement whitespace cleanup covered in <a class="inline-link" href="how-to-remove-extra-spaces-from-text.html">how to remove extra spaces from text</a>.
+            Plain-text lists are often pasted into forms, spreadsheets, or scripts. Clean, unique lines prevent
+            duplicate rows and complement whitespace cleanup covered in <a class="inline-link"
+              href="how-to-remove-extra-spaces-from-text.html">how to remove extra spaces from text</a>.
           </p>
 
           <h3>Improving Document Readability</h3>
           <p>
-            Fewer repeated lines mean tighter documents, more accurate totals when checking length in a <a class="inline-link" href="../tools/word-counter.html">Word Counter</a>, and cleaner reading estimates.
+            Fewer repeated lines mean tighter documents, more accurate totals when checking length in a <a
+              class="inline-link" href="../tools/word-counter.html">Word Counter</a>, and cleaner reading estimates.
           </p>
 
           <h2>4. How to Find Duplicate Lines Manually</h2>
@@ -203,21 +228,28 @@ banana</span>
           </p>
           <ol>
             <li>Scan down the list from top to bottom looking for repeated words or phrases.</li>
-            <li>Alternatively, sort the list alphabetically in a text editor or spreadsheet so identical lines sit directly next to each other, then delete the extra rows by hand.</li>
+            <li>Alternatively, sort the list alphabetically in a text editor or spreadsheet so identical lines sit
+              directly next to each other, then delete the extra rows by hand.</li>
           </ol>
           <p>
-            Manual checking has two major limitations. First, once a list reaches 50, 200, or 1,000 lines, human eyes easily miss duplicates—especially near-duplicates with trailing spaces or different capitalization. Second, sorting alphabetically to spot duplicates destroys your original order if the sequence of items mattered.
+            Manual checking has two major limitations. First, once a list reaches 50, 200, or 1,000 lines, human eyes
+            easily miss duplicates—especially near-duplicates with trailing spaces or different capitalization. Second,
+            sorting alphabetically to spot duplicates destroys your original order if the sequence of items mattered.
           </p>
 
           <h2>5. How to Remove Duplicate Lines Online</h2>
           <p>
-            An online duplicate line remover solves both problems at once: it compares every line in milliseconds inside your browser, keeps unique lines in their exact original order, and reports how many lines were originally present, removed, and kept.
+            An online duplicate line remover solves both problems at once: it compares every line in milliseconds inside
+            your browser, keeps unique lines in their exact original order, and reports how many lines were originally
+            present, removed, and kept.
           </p>
 
           <div class="article-cta-box" role="region" aria-label="Duplicate Line Remover tool call to action">
             <h3>Deduplicate Any List Instantly in Your Browser</h3>
             <p>
-              Paste your lines into our free Duplicate Line Remover to eliminate repeated entries, toggle case sensitivity, trim outer spaces, and strip blank lines—with instant Copy Result and <code>.txt</code> download.
+              Paste your lines into our free Duplicate Line Remover to eliminate repeated entries, toggle case
+              sensitivity, trim outer spaces, and strip blank lines—with instant Copy Result and <code>.txt</code>
+              download.
             </p>
             <a class="btn btn-primary" href="../tools/duplicate-line-remover.html">Open Duplicate Line Remover</a>
           </div>
@@ -229,74 +261,94 @@ banana</span>
 
           <h3>Identifying Repeated Lines &amp; Keeping the First Occurrence</h3>
           <p>
-            The tool reads your text line by line from top to bottom and tracks every line it has already seen. When <strong>Keep the first occurrence</strong> is active, the first appearance of a line stays in place and later repeats are dropped—preserving your original order.
+            The tool reads your text line by line from top to bottom and tracks every line it has already seen. When
+            <strong>Keep the first occurrence</strong> is active, the first appearance of a line stays in place and
+            later repeats are dropped—preserving your original order.
           </p>
           <div class="example-box">
             <span class="example-label">Keep First Occurrence Example</span>
-            <span class="example-code">Input:  apple / banana / apple / orange / banana
-Output: apple / banana / orange (Original: 5 | Removed: 2 | Remaining: 3)</span>
+            <span class="example-code">Input: apple / banana / apple / orange / banana
+              Output: apple / banana / orange (Original: 5 | Removed: 2 | Remaining: 3)</span>
           </div>
 
           <h3>Case-Sensitive Matching vs. Case-Insensitive Matching</h3>
           <p>
-            With <strong>Case-sensitive matching</strong> enabled, <code>Hello</code> and <code>hello</code> count as two different lines. With case-sensitive matching disabled (case-insensitive), both are treated as the same entry and the duplicate is removed.
+            With <strong>Case-sensitive matching</strong> enabled, <code>Hello</code> and <code>hello</code> count as
+            two different lines. With case-sensitive matching disabled (case-insensitive), both are treated as the same
+            entry and the duplicate is removed.
           </p>
           <div class="example-box">
             <span class="example-label">Case Matching Examples (Input: Hello / hello / Hello)</span>
-            <span class="example-code">Case-sensitive ON:  Hello / hello (1 duplicate removed)
-Case-sensitive OFF: Hello (2 duplicates removed)</span>
+            <span class="example-code">Case-sensitive ON: Hello / hello (1 duplicate removed)
+              Case-sensitive OFF: Hello (2 duplicates removed)</span>
           </div>
 
           <h3>Trimming Whitespace Before Comparison</h3>
           <p>
-            When <strong>Trim whitespace before comparing lines</strong> is turned on, leading and trailing spaces or tabs are ignored during comparison—catching sneaky duplicates that differ only by stray outer spaces. (If you also want to clean spaces inside lines, see <a class="inline-link" href="../tools/remove-extra-spaces.html">Remove Extra Spaces</a>.)
+            When <strong>Trim whitespace before comparing lines</strong> is turned on, leading and trailing spaces or
+            tabs are ignored during comparison—catching sneaky duplicates that differ only by stray outer spaces. (If
+            you also want to clean spaces inside lines, see <a class="inline-link"
+              href="../tools/remove-extra-spaces.html">Remove Extra Spaces</a>.)
           </p>
           <div class="example-box">
             <span class="example-label">Trim Before Comparing Example</span>
-            <span class="example-code">Input:  "  Notebook  " / "Notebook" / "Pen"
-Output (Trim ON): "  Notebook  " / "Pen" (1 duplicate removed)</span>
+            <span class="example-code">Input: " Notebook " / "Notebook" / "Pen"
+              Output (Trim ON): " Notebook " / "Pen" (1 duplicate removed)</span>
           </div>
 
           <h3>Removing Empty Lines</h3>
           <p>
-            Enabling <strong>Remove empty lines</strong> filters blank lines out of the final output so you end up with a compact, unbroken list of unique entries.
+            Enabling <strong>Remove empty lines</strong> filters blank lines out of the final output so you end up with
+            a compact, unbroken list of unique entries.
           </p>
           <div class="example-box">
             <span class="example-label">Remove Empty Lines Example</span>
-            <span class="example-code">Input:  "Task A" / "" / "Task B" / "   " / "Task A"
-Output (Remove Empty ON): "Task A" / "Task B" (Original: 5 | Duplicates removed: 1 | Remaining: 2)</span>
+            <span class="example-code">Input: "Task A" / "" / "Task B" / " " / "Task A"
+              Output (Remove Empty ON): "Task A" / "Task B" (Original: 5 | Duplicates removed: 1 | Remaining: 2)</span>
           </div>
 
           <h2>7. Examples of Duplicate Line Removal</h2>
           <p>
-            Here is a realistic before-and-after example combining <strong>case-insensitive matching</strong>, <strong>trimming whitespace before comparison</strong>, and <strong>removing empty lines</strong> on a messy product list:
+            Here is a realistic before-and-after example combining <strong>case-insensitive matching</strong>,
+            <strong>trimming whitespace before comparison</strong>, and <strong>removing empty lines</strong> on a messy
+            product list:
           </p>
           <div class="example-box">
             <span class="example-label">Before (6 Original Lines)</span>
             <span class="example-code">USB-C Cable
-usb-c cable
-  USB-C Cable  
+              usb-c cable
+              USB-C Cable
 
-Laptop Stand
-Laptop Stand</span>
+              Laptop Stand
+              Laptop Stand</span>
             <hr class="example-divider">
             <span class="example-label">After (Case-Insensitive + Trim Whitespace + Remove Empty Lines)</span>
             <span class="example-code">USB-C Cable
-Laptop Stand
+              Laptop Stand
 
-Statistics: Original lines: 6 | Duplicate lines removed: 3 | Remaining lines: 2</span>
+              Statistics: Original lines: 6 | Duplicate lines removed: 3 | Remaining lines: 2</span>
           </div>
           <p>
-            Notice how <code>USB-C Cable</code> kept its original clean casing from line 1, both the lowercase and space-padded variants were caught as duplicates, the blank line was removed, and <code>Laptop Stand</code> appeared once.
+            Notice how <code>USB-C Cable</code> kept its original clean casing from line 1, both the lowercase and
+            space-padded variants were caught as duplicates, the blank line was removed, and <code>Laptop Stand</code>
+            appeared once.
           </p>
 
           <h2>8. Common Uses</h2>
           <ul>
-            <li><strong>SEO keyword and tag lists:</strong> Merge keyword exports from multiple tools and eliminate overlapping phrases in seconds.</li>
-            <li><strong>Names and attendee rosters:</strong> Deduplicate guest lists, student rosters, or signup exports (and normalize casing afterward with our <a class="inline-link" href="../tools/case-converter.html">Case Converter</a> or guide on <a class="inline-link" href="how-to-convert-text-uppercase-lowercase.html">how to convert text to uppercase and lowercase</a>).</li>
-            <li><strong>Product catalogs and SKUs:</strong> Clean repeated product names, SKU lists, or inventory notes before importing into spreadsheets.</li>
-            <li><strong>URLs and citation lists:</strong> Remove repeated links from research notes or reference sections.</li>
-            <li><strong>Copied logs and plain-text data:</strong> Strip repeated status lines from plain-text logs before verifying length with our <a class="inline-link" href="../tools/character-counter.html">Character Counter</a>.</li>
+            <li><strong>SEO keyword and tag lists:</strong> Merge keyword exports from multiple tools and eliminate
+              overlapping phrases in seconds.</li>
+            <li><strong>Names and attendee rosters:</strong> Deduplicate guest lists, student rosters, or signup exports
+              (and normalize casing afterward with our <a class="inline-link" href="../tools/case-converter.html">Case
+                Converter</a> or guide on <a class="inline-link" href="how-to-convert-text-uppercase-lowercase.html">how
+                to convert text to uppercase and lowercase</a>).</li>
+            <li><strong>Product catalogs and SKUs:</strong> Clean repeated product names, SKU lists, or inventory notes
+              before importing into spreadsheets.</li>
+            <li><strong>URLs and citation lists:</strong> Remove repeated links from research notes or reference
+              sections.</li>
+            <li><strong>Copied logs and plain-text data:</strong> Strip repeated status lines from plain-text logs
+              before verifying length with our <a class="inline-link" href="../tools/character-counter.html">Character
+                Counter</a>.</li>
           </ul>
 
           <h2>9. Important Things to Check</h2>
@@ -304,10 +356,14 @@ Statistics: Original lines: 6 | Duplicate lines removed: 3 | Remaining lines: 2<
             Before copying or downloading your cleaned list, double-check four settings that directly change the output:
           </p>
           <ul>
-            <li><strong>Case sensitivity:</strong> Decide whether <code>API</code> and <code>api</code> should stay separate or merge together.</li>
-            <li><strong>Leading and trailing spaces:</strong> If two identical-looking lines were not merged, enable <em>Trim whitespace before comparing lines</em>—one line almost certainly has a trailing space.</li>
-            <li><strong>Blank lines:</strong> Turn on <em>Remove empty lines</em> when you want a tight list, or leave it off if blank lines separate sections intentionally.</li>
-            <li><strong>Original line order:</strong> Keep <em>Keep the first occurrence</em> checked to preserve top-down order, or uncheck it if you prefer to retain the latest (bottom-most) occurrence instead.</li>
+            <li><strong>Case sensitivity:</strong> Decide whether <code>API</code> and <code>api</code> should stay
+              separate or merge together.</li>
+            <li><strong>Leading and trailing spaces:</strong> If two identical-looking lines were not merged, enable
+              <em>Trim whitespace before comparing lines</em>—one line almost certainly has a trailing space.</li>
+            <li><strong>Blank lines:</strong> Turn on <em>Remove empty lines</em> when you want a tight list, or leave
+              it off if blank lines separate sections intentionally.</li>
+            <li><strong>Original line order:</strong> Keep <em>Keep the first occurrence</em> checked to preserve
+              top-down order, or uncheck it if you prefer to retain the latest (bottom-most) occurrence instead.</li>
           </ul>
 
           <h2>10. Frequently Asked Questions</h2>
@@ -315,72 +371,87 @@ Statistics: Original lines: 6 | Duplicate lines removed: 3 | Remaining lines: 2<
             <details class="faq-item">
               <summary class="faq-question">
                 <span>Does removing duplicate lines change the order of my remaining list?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </summary>
               <div class="faq-answer">
-                Not if you keep the first occurrence. Keeping the first occurrence preserves every unique line in the exact order it first appeared without sorting your list alphabetically.
+                Not if you keep the first occurrence. Keeping the first occurrence preserves every unique line in the
+                exact order it first appeared without sorting your list alphabetically.
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-question">
                 <span>Should I use case-sensitive or case-insensitive matching?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </summary>
               <div class="faq-answer">
-                Use <strong>case-sensitive matching</strong> when capitalization carries meaning (such as IDs, passwords, or code identifiers). Disable case-sensitive matching when cleaning names, tags, or keywords where <em>Hello</em> and <em>hello</em> represent the same entry.
+                Use <strong>case-sensitive matching</strong> when capitalization carries meaning (such as IDs,
+                passwords, or code identifiers). Disable case-sensitive matching when cleaning names, tags, or keywords
+                where <em>Hello</em> and <em>hello</em> represent the same entry.
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-question">
                 <span>Why did two identical-looking lines stay in my output?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </summary>
               <div class="faq-answer">
-                One of the lines almost certainly has a hidden leading or trailing space. Enable <strong>Trim whitespace before comparing lines</strong> so outer spaces are ignored during comparison.
+                One of the lines almost certainly has a hidden leading or trailing space. Enable <strong>Trim whitespace
+                  before comparing lines</strong> so outer spaces are ignored during comparison.
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-question">
                 <span>What happens to blank lines when removing duplicates?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </summary>
               <div class="faq-answer">
-                When <strong>Remove empty lines</strong> is unchecked, blank lines are compared like regular lines (so one blank line may remain). Check <strong>Remove empty lines</strong> to strip all blank lines from the final output.
+                When <strong>Remove empty lines</strong> is unchecked, blank lines are compared like regular lines (so
+                one blank line may remain). Check <strong>Remove empty lines</strong> to strip all blank lines from the
+                final output.
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-question">
                 <span>Does a duplicate line remover work with numbers, punctuation, and Unicode characters?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </summary>
               <div class="faq-answer">
-                Yes. The TextTools Hub <a class="inline-link" href="../tools/duplicate-line-remover.html">Duplicate Line Remover</a> compares full Unicode lines accurately, preserving numbers, punctuation marks, accented characters, and emojis.
+                Yes. The TextTools Hub <a class="inline-link" href="../tools/duplicate-line-remover.html">Duplicate Line
+                  Remover</a> compares full Unicode lines accurately, preserving numbers, punctuation marks, accented
+                characters, and emojis.
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-question">
                 <span>Is my list sent to a server when I use the TextTools Hub Duplicate Line Remover?</span>
-                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </summary>
               <div class="faq-answer">
-                No. All line comparisons, statistics, clipboard copying, and <code>.txt</code> downloads run locally in your browser. Nothing is uploaded or stored on a server.
+                No. All line comparisons, statistics, clipboard copying, and <code>.txt</code> downloads run locally in
+                your browser. Nothing is uploaded or stored on a server.
               </div>
             </details>
           </div>
@@ -392,17 +463,20 @@ Statistics: Original lines: 6 | Duplicate lines removed: 3 | Remaining lines: 2<
           <div class="related-tools-grid">
             <a class="tool-card" href="../tools/duplicate-line-remover.html">
               <h3 class="tool-title">Duplicate Line Remover</h3>
-              <p class="tool-description">Remove repeated lines and empty lines locally while preserving original order.</p>
+              <p class="tool-description">Remove repeated lines and empty lines locally while preserving original order.
+              </p>
               <span class="tool-link">Open tool</span>
             </a>
             <a class="tool-card" href="../tools/remove-extra-spaces.html">
               <h3 class="tool-title">Remove Extra Spaces</h3>
-              <p class="tool-description">Strip extra word spaces, tabs, and trailing whitespace before comparing lines.</p>
+              <p class="tool-description">Strip extra word spaces, tabs, and trailing whitespace before comparing lines.
+              </p>
               <span class="tool-link">Open tool</span>
             </a>
             <a class="tool-card" href="how-to-remove-extra-spaces-from-text.html">
               <h3 class="tool-title">How to Remove Extra Spaces from Text</h3>
-              <p class="tool-description">Complete guide to cleaning spaces, tabs, and blank lines manually or online.</p>
+              <p class="tool-description">Complete guide to cleaning spaces, tabs, and blank lines manually or online.
+              </p>
               <span class="tool-link">Read article</span>
             </a>
             <a class="tool-card" href="how-to-count-words.html">
@@ -442,4 +516,5 @@ Statistics: Original lines: 6 | Duplicate lines removed: 3 | Remaining lines: 2<
     </div>
   </footer>
 </body>
+
 </html>
