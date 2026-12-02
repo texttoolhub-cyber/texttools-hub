@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Speed Test &amp; Practice — Free Online WPM Test — TextTools Hub</title>
+  <meta name="description" content="Test and improve your typing speed and accuracy with 1-minute, 3-minute, 5-minute, and untimed practice modes. Track live WPM and character feedback privately.">
+  <meta property="og:title" content="Typing Speed Test &amp; Practice — Free Online WPM Test — TextTools Hub">
+  <meta property="og:description" content="Test and improve your typing speed and accuracy with 1-minute, 3-minute, 5-minute, and untimed practice modes. Track live WPM and character feedback privately.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TextTools Hub">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/typing-speed-test.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is Words Per Minute (WPM) calculated in this typing test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Words Per Minute is calculated using the standard typing test formula: total correct characters divided by 5, divided by elapsed minutes. Incorrect characters are excluded from correct characters so typing errors never inflate your WPM."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is typing accuracy calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Typing accuracy equals correct characters divided by total characters typed, multiplied by 100. Using Backspace to fix mistakes updates both your character count and live accuracy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between timed tests and Practice Mode?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Timed modes (1, 3, and 5 minutes) count down automatically from your first keystroke and stop when time expires or when you finish the paragraph. Practice Mode removes the countdown limit so you can track WPM and accuracy at your own pace."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why can I not switch the paragraph while typing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Once you type your first character, paragraph controls lock to protect your active session from accidental resets. Click Reset to unlock and pick another passage, or finish the test to use New Text."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does TextTools Hub store what I type or require an account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Everything runs locally in your browser using JavaScript. Nothing you type is sent to a server, and no sign-up or registration is needed."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="TextTools Hub Home">
+        <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="32" height="32">
+        <span>TextTools Hub</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="../index.html#popular-tools" aria-current="page">Free Tools</a></li>
+          <li><a class="nav-link" href="../guides.html">Guides</a></li>
+          <li><a class="nav-link" href="../about.html">About</a></li>
+          <li><a class="nav-link" href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tool-page-banner" aria-labelledby="typing-test-heading">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb-list">
+            <li class="breadcrumb-item"><a class="breadcrumb-link" href="../index.html">Home</a></li>
+            <li class="breadcrumb-item"><a class="breadcrumb-link" href="../index.html#popular-tools">Free Tools</a></li>
+            <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Typing Speed Test &amp; Practice</span></li>
+          </ol>
+        </nav>
+
+        <h1 id="typing-test-heading" class="page-title">Typing Speed Test &amp; Practice</h1>
+        <p class="page-subtitle">
+          Measure your Words Per Minute (WPM) and typing accuracy with instant character feedback across 1-minute, 3-minute, 5-minute, and untimed practice modes.
+        </p>
+      </div>
+    </section>
+
+    <section class="tool-workspace-section" aria-label="Typing Speed Test Workspace">
+      <div class="container">
+        <div class="tool-workspace">
+          <!-- Live Statistics Grid -->
+          <div id="tst-stats" class="tool-stats-grid tool-stats-grid--five" aria-live="polite" aria-atomic="true">
+            <div class="stat-card stat-card--primary">
+              <span id="tst-wpm" class="stat-value">0</span>
+              <span class="stat-label">WPM</span>
+            </div>
+            <div class="stat-card">
+              <span id="tst-accuracy" class="stat-value">0%</span>
+              <span class="stat-label">Accuracy</span>
+            </div>
+            <div class="stat-card">
+              <span id="tst-correct" class="stat-value">0</span>
+              <span class="stat-label">Correct Characters</span>
+            </div>
+            <div class="stat-card">
+              <span id="tst-incorrect" class="stat-value">0</span>
+              <span class="stat-label">Incorrect Characters</span>
+            </div>
+            <div class="stat-card">
+              <span id="tst-timer" class="stat-value stat-value--text">1:00</span>
+              <span id="tst-timer-label" class="stat-label">Time Remaining</span>
+            </div>
+          </div>
+
+          <!-- Test Duration, Practice Mode & Passage Selector -->
+          <div class="limit-card" role="region" aria-labelledby="tst-mode-heading">
+            <div class="limit-header">
+              <div class="limit-title-row">
+                <h2 id="tst-mode-heading" class="limit-title">Test Mode &amp; Practice Passage</h2>
+                <span id="tst-mode-display" class="limit-summary">1-Minute Test</span>
+              </div>
+
+              <div class="limit-controls">
+                <div class="limit-presets" role="group" aria-label="Typing test duration or practice mode">
+                  <button type="button" class="limit-preset-btn tst-mode-btn is-active" data-mode="60" aria-pressed="true">1 Minute</button>
+                  <button type="button" class="limit-preset-btn tst-mode-btn" data-mode="180" aria-pressed="false">3 Minutes</button>
+                  <button type="button" class="limit-preset-btn tst-mode-btn" data-mode="300" aria-pressed="false">5 Minutes</button>
+                  <button type="button" class="limit-preset-btn tst-mode-btn" data-mode="practice" aria-pressed="false">Practice (No Timer)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="typing-passage-row">
+              <div class="typing-select-group">
+                <label class="limit-custom-label" for="tst-passage-select">Passage:</label>
+                <select id="tst-passage-select" class="typing-select" aria-label="Select practice paragraph"></select>
+                <button type="button" id="tst-change-text-btn" class="btn btn-secondary">Change Text</button>
+              </div>
+              <span id="tst-lock-note" class="typing-lock-note">Select a passage or click Change Text before starting.</span>
+            </div>
+          </div>
+
+          <!-- Results Panel (shown when finished) -->
+          <div id="tst-results" class="typing-results-card" role="region" aria-labelledby="tst-results-heading" aria-live="polite" hidden>
+            <div class="typing-results-header">
+              <h2 id="tst-results-heading" class="typing-results-title">Test Results</h2>
+              <span id="tst-result-mode" class="typing-results-mode">1-Minute Test</span>
+            </div>
+
+            <div class="typing-results-grid">
+              <div class="typing-result-item">
+                <span id="tst-result-wpm" class="typing-result-value typing-result-value--accent">0</span>
+                <span class="typing-result-label">Final WPM</span>
+              </div>
+              <div class="typing-result-item">
+                <span id="tst-result-accuracy" class="typing-result-value">0%</span>
+                <span class="typing-result-label">Accuracy</span>
+              </div>
+              <div class="typing-result-item">
+                <span id="tst-result-correct" class="typing-result-value">0</span>
+                <span class="typing-result-label">Correct Characters</span>
+              </div>
+              <div class="typing-result-item">
+                <span id="tst-result-incorrect" class="typing-result-value">0</span>
+                <span class="typing-result-label">Incorrect Characters</span>
+              </div>
+              <div class="typing-result-item">
+                <span id="tst-result-duration" class="typing-result-value">0:00</span>
+                <span class="typing-result-label">Test Duration</span>
+              </div>
+            </div>
+
+            <div class="tool-buttons">
+              <button type="button" id="tst-try-again-btn" class="btn btn-primary">Try Again</button>
+              <button type="button" id="tst-new-text-btn" class="btn btn-secondary">New Text</button>
+            </div>
+          </div>
+
+          <!-- Prompt & Typing Editor -->
+          <div class="tool-editor-card">
+            <div class="counter-toolbar">
+              <span id="tst-prompt-label" class="counter-label">Type the passage below</span>
+              <span id="tst-status-label" class="counter-hint">Timer starts automatically when you type the first character.</span>
+            </div>
+
+            <div
+              id="tst-prompt"
+              class="typing-prompt-box"
+              role="region"
+              aria-labelledby="tst-prompt-label"
+            ></div>
+
+            <div class="counter-toolbar">
+              <label class="counter-label" for="tst-input">Your typing area</label>
+              <span class="counter-hint">Runs locally in your browser — no account required</span>
+            </div>
+
+            <textarea
+              id="tst-input"
+              class="counter-textarea typing-input"
+              placeholder="Click here and start typing the text shown above..."
+              rows="5"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              aria-describedby="tst-progress-label"
+            ></textarea>
+
+            <div class="typing-progress-meta">
+              <span id="tst-progress-label">0 / 0 characters typed</span>
+            </div>
+
+            <div class="tool-actions-bar">
+              <div class="tool-buttons">
+                <button type="button" id="tst-restart-btn" class="btn btn-secondary">
+                  Reset
+                </button>
+                <button type="button" id="tst-finish-btn" class="btn btn-primary" hidden>
+                  Finish Practice
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational Content -->
+    <section class="section section-muted" aria-labelledby="how-typing-test-works">
+      <div class="container">
+        <div class="article-content">
+          <h2 id="how-typing-test-works">How the Typing Speed Test Works</h2>
+          <p>
+            The TextTools Hub Typing Speed Test &amp; Practice tool measures how quickly and accurately you type real paragraphs directly inside your web browser. As soon as you type your first character, the selected timer begins automatically and highlights each character green for a match, red with an underline for an error, and blue to show your exact next character.
+          </p>
+          <p>
+            You can take a structured <strong>1-minute</strong>, <strong>3-minute</strong>, or <strong>5-minute</strong> timed test, or switch to untimed <strong>Practice Mode</strong> whenever you want to focus on clean rhythm without clock pressure. Tests finish automatically when time runs out or as soon as you complete the entire paragraph.
+          </p>
+
+          <div class="section-subblock">
+            <h2>How WPM and Accuracy Are Calculated</h2>
+            <div class="feature-list">
+              <div class="feature-list-item">
+                <h3>Standard Words Per Minute (WPM)</h3>
+                <span>Calculated using the standard typing convention: <strong>(Correct Characters &divide; 5) &divide; Elapsed Minutes</strong>. Only accurate characters count, so typos never inflate your score.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Accuracy Percentage</h3>
+                <span>Calculated as <strong>(Correct Characters &divide; Total Characters Typed) &times; 100</strong>. Correcting a typo with Backspace updates your accuracy in real time.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Character-by-Character Feedback</h3>
+                <span>Instant visual indicators mark every matched character, mistake, and current target character, while locking passage switching mid-test so your progress stays safe.</span>
+              </div>
+              <div class="feature-list-item">
+                <h3>Private Browser Execution</h3>
+                <span>All timing, text matching, and statistics happen on your device with zero uploads, accounts, or saved keystroke logs.</span>
+              </div>
+            </div>
+
+            <h3>Helpful Tools &amp; Guides</h3>
+            <p>
+              Once you finish practicing, check draft pacing with our <a class="inline-link" href="reading-time-calculator.html">Reading Time Calculator</a>, track draft volume with the <a class="inline-link" href="word-counter.html">Word Counter</a> or <a class="inline-link" href="character-counter.html">Character Counter</a>, and explore our guides on <a class="inline-link" href="../guides/how-to-write-clear-readable-text.html">writing clear, readable text</a> and <a class="inline-link" href="../guides/how-to-calculate-reading-time.html">calculating reading time</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" aria-labelledby="tst-faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="tst-faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Answers to common questions about WPM scoring, typing accuracy, practice mode, and privacy.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How is Words Per Minute (WPM) calculated in this typing test?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Words Per Minute is calculated using the standard typing test formula: total correct characters divided by 5, divided by elapsed minutes. Incorrect characters are excluded from correct characters so typing errors never inflate your WPM.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How is typing accuracy calculated?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Typing accuracy equals correct characters divided by total characters typed, multiplied by 100. Using Backspace to fix mistakes updates both your character count and live accuracy.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>What is the difference between timed tests and Practice Mode?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Timed modes (1, 3, and 5 minutes) count down automatically from your first keystroke and stop when time expires or when you finish the paragraph. Practice Mode removes the countdown limit so you can track WPM and accuracy at your own pace.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Why can I not switch the paragraph while typing?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Once you type your first character, paragraph controls lock to protect your active session from accidental resets. Click <strong>Reset</strong> to unlock and pick another passage, or finish the test to use <strong>New Text</strong>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Does TextTools Hub store what I type or require an account?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              No. Everything runs locally in your browser using JavaScript. Nothing you type is sent to a server, and no sign-up or registration is needed.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/images/favicon.svg" alt="" width="28" height="28">
+            <span>TextTools Hub</span>
+          </a>
+          <p class="footer-brand-desc">Free Online Text Tools to Make Your Work Easier.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-nav-list">
+            <li><a class="footer-link" href="../about.html">About</a></li>
+            <li><a class="footer-link" href="../contact.html">Contact</a></li>
+            <li><a class="footer-link" href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a class="footer-link" href="../terms-and-conditions.html">Terms and Conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> TextTools Hub. All rights reserved.</p>
+        <p>Browser-based text utilities with no account required.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -2063,6 +2063,219 @@ p {
 }
 
 /* ==========================================================================
+   Typing Speed Test & Practice Tool
+   ========================================================================== */
+.tool-stats-grid--five .stat-card--primary {
+  grid-column: 1 / -1;
+}
+
+.typing-passage-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.typing-select-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.typing-select {
+  max-width: 100%;
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.typing-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.typing-select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  background-color: var(--color-surface-muted);
+}
+
+.typing-lock-note {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.typing-prompt-box {
+  margin-bottom: 1rem;
+  padding: 1.125rem 1.25rem;
+  max-height: 15.5rem;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.4vw, 1.0625rem);
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: none;
+  cursor: text;
+}
+
+.typing-char {
+  border-radius: 2px;
+  transition: background-color 80ms ease, color 80ms ease;
+}
+
+.typing-char--correct {
+  color: #166534;
+  background-color: #dcfce7;
+}
+
+.typing-char--incorrect {
+  color: #991b1b;
+  background-color: #fee2e2;
+  text-decoration: underline;
+  text-decoration-color: #dc2626;
+}
+
+.typing-char--current {
+  color: var(--color-primary-dark);
+  background-color: #dbeafe;
+  box-shadow: inset 0 -2px 0 var(--color-primary);
+}
+
+.typing-input {
+  min-height: 8.5rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.typing-input[readonly] {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+}
+
+.typing-progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.typing-results-card {
+  background-color: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-lg);
+  padding: 1.375rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.typing-results-card[hidden] {
+  display: none;
+}
+
+.typing-results-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.typing-results-title {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.typing-results-mode {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.75rem;
+}
+
+.typing-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.125rem;
+}
+
+.typing-result-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.875rem 1rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.typing-result-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.typing-result-value--accent {
+  color: var(--color-primary);
+}
+
+.typing-result-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-top: 0.2rem;
+}
+
+@media (min-width: 640px) {
+  .typing-results-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .tool-stats-grid--five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .tool-stats-grid--five .stat-card,
+  .tool-stats-grid--five .stat-card:nth-child(n + 5),
+  .tool-stats-grid--five .stat-card--primary {
+    grid-column: auto;
+  }
+
+  .typing-results-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Tablet & Desktop)
    ========================================================================== */
 @media (min-width: 640px) {
