@@ -150,7 +150,7 @@
           <span class="guide-tag" style="margin-bottom: 0;">Data &amp; List Guide</span>
           <span>Published November 30, 2026</span>
           <span>&bull;</span>
-          <span>Approx. 7 min read</span>
+          <span>Approx. 9 min read</span>
         </div>
       </div>
     </section>
@@ -179,10 +179,10 @@
           <div class="example-box">
             <span class="example-label">Simple Duplicate Lines Example</span>
             <span class="example-code">apple
-              banana
-              apple
-              orange
-              banana</span>
+banana
+apple
+orange
+banana</span>
           </div>
           <p>
             In the five-line list above, <code>apple</code> appears twice and <code>banana</code> appears twice.
@@ -237,11 +237,62 @@
             sorting alphabetically to spot duplicates destroys your original order if the sequence of items mattered.
           </p>
 
-          <h2>5. How to Remove Duplicate Lines Online</h2>
+          <h2>5. How to Remove Duplicate Lines in Excel and Google Sheets</h2>
           <p>
-            An online duplicate line remover solves both problems at once: it compares every line in milliseconds inside
-            your browser, keeps unique lines in their exact original order, and reports how many lines were originally
-            present, removed, and kept.
+            If your list is already inside a spreadsheet, both Microsoft Excel and Google Sheets include built-in
+            deduplication tools that keep the first occurrence and preserve row order:
+          </p>
+
+          <h3>Microsoft Excel</h3>
+          <ol>
+            <li>Paste your list into a single column (for example, Column A) and select the cells you want to clean.</li>
+            <li>Open the <strong>Data</strong> tab on the ribbon and click <strong>Remove Duplicates</strong>.</li>
+            <li>If adjacent columns also contain data and you highlighted only one column, Excel shows a <strong>Remove Duplicates Warning</strong>. Choose <strong>Expand the selection</strong> if your columns belong together as a table so rows stay aligned, or choose <strong>Continue with the current selection</strong> only if the highlighted column is an independent list and nearby columns should stay untouched.</li>
+            <li>If your first row is a column title, check <strong>My data has headers</strong>; otherwise leave it unchecked.</li>
+            <li>Click <strong>OK</strong>. Excel keeps the first occurrence of each value in its original order and reports how many duplicate values were removed and how many unique values remain. (In modern Excel, you can also enter <code>=UNIQUE(A1:A100)</code> in another column for a non-destructive list.)</li>
+          </ol>
+
+          <h3>Google Sheets</h3>
+          <ol>
+            <li>Select the column or range containing your entries.</li>
+            <li>In the top menu, click <strong>Data &rarr; Data cleanup &rarr; Remove duplicates</strong>.</li>
+            <li>Check <strong>Data has header row</strong> if applicable, confirm the column is selected, and click
+              <strong>Remove duplicates</strong>.</li>
+            <li>If you prefer a non-destructive copy without overwriting your original column, enter
+              <code>=UNIQUE(A1:A100)</code> in a blank column to generate a live deduplicated list in original order.</li>
+          </ol>
+
+          <h3>Case Sensitivity &amp; Whitespace Differences in Spreadsheets</h3>
+          <p>
+            Case-sensitive and case-insensitive matching produce different results when the same text appears with mixed
+            capitalization—for example, <code>"USB-C Cable"</code> and <code>"usb-c cable"</code>:
+          </p>
+          <ul>
+            <li><strong>Excel (<code>Remove Duplicates</code> and <code>=UNIQUE()</code>):</strong> Both are
+              <strong>case-insensitive</strong>, so <code>"USB-C Cable"</code> and <code>"usb-c cable"</code> are
+              treated as duplicates and only the first entry (<code>"USB-C Cable"</code>) is kept.</li>
+            <li><strong>Google Sheets (<code>Data &rarr; Data cleanup &rarr; Remove duplicates</code>):</strong> Also
+              <strong>case-insensitive</strong>, so <code>"USB-C Cable"</code> and <code>"usb-c cable"</code> are
+              collapsed into one entry.</li>
+            <li><strong>Google Sheets (<code>=UNIQUE()</code> formula):</strong> <strong>Case-sensitive</strong> by
+              default, so <code>"USB-C Cable"</code> and <code>"usb-c cable"</code> are treated as two distinct entries
+              and both stay in the result unless you normalize casing first (for example, wrapping the range with
+              <code>LOWER()</code>).</li>
+          </ul>
+          <p>
+            Spreadsheet deduplication also treats extra spaces as distinct characters. Using <code>=TRIM()</code> in
+            Excel or Google Sheets removes leading and trailing spaces <strong>and</strong> collapses repeated internal
+            spaces between words down to a single space. However, Excel's <code>TRIM()</code> only removes regular
+            spaces and does not remove non-breaking spaces (such as <code>&amp;nbsp;</code> / <code>CHAR(160)</code>
+            copied from web pages) unless handled separately—for instance, with
+            <code>=TRIM(SUBSTITUTE(A1, CHAR(160), " "))</code>—or cleaned beforehand in a browser tool.
+          </p>
+
+          <h2>6. How to Remove Duplicate Lines Online</h2>
+          <p>
+            When you are working with plain text, notes, URLs, or copied logs outside a spreadsheet, an online duplicate
+            line remover finishes the job in one paste: it compares every line in milliseconds inside your browser,
+            keeps unique lines in their exact original order, and reports line counts immediately.
           </p>
 
           <div class="article-cta-box" role="region" aria-label="Duplicate Line Remover tool call to action">
@@ -254,7 +305,7 @@
             <a class="btn btn-primary" href="../tools/duplicate-line-remover.html">Open Duplicate Line Remover</a>
           </div>
 
-          <h2>6. How Duplicate Line Removal Works</h2>
+          <h2>7. How Duplicate Line Removal Works</h2>
           <p>
             Understanding each matching option gives you complete control over which lines are treated as duplicates:
           </p>
@@ -263,12 +314,12 @@
           <p>
             The tool reads your text line by line from top to bottom and tracks every line it has already seen. When
             <strong>Keep the first occurrence</strong> is active, the first appearance of a line stays in place and
-            later repeats are dropped—preserving your original order.
+            later repeats are dropped—preserving your original order. (Unchecking it keeps the last occurrence instead.)
           </p>
           <div class="example-box">
             <span class="example-label">Keep First Occurrence Example</span>
-            <span class="example-code">Input: apple / banana / apple / orange / banana
-              Output: apple / banana / orange (Original: 5 | Removed: 2 | Remaining: 3)</span>
+            <span class="example-code">Input:  apple / banana / apple / orange / banana
+Output: apple / banana / orange (Original: 5 | Duplicate lines removed: 2 | Remaining: 3)</span>
           </div>
 
           <h3>Case-Sensitive Matching vs. Case-Insensitive Matching</h3>
@@ -279,35 +330,43 @@
           </p>
           <div class="example-box">
             <span class="example-label">Case Matching Examples (Input: Hello / hello / Hello)</span>
-            <span class="example-code">Case-sensitive ON: Hello / hello (1 duplicate removed)
-              Case-sensitive OFF: Hello (2 duplicates removed)</span>
+            <span class="example-code">Case-sensitive ON:  Hello / hello (1 duplicate removed)
+Case-sensitive OFF: Hello (2 duplicates removed)</span>
           </div>
 
           <h3>Trimming Whitespace Before Comparison</h3>
           <p>
             When <strong>Trim whitespace before comparing lines</strong> is turned on, leading and trailing spaces or
-            tabs are ignored during comparison—catching sneaky duplicates that differ only by stray outer spaces. (If
-            you also want to clean spaces inside lines, see <a class="inline-link"
-              href="../tools/remove-extra-spaces.html">Remove Extra Spaces</a>.)
+            tabs are ignored during comparison—catching sneaky duplicates that differ only by stray outer spaces while
+            keeping the kept line's original text intact. (If you also want to strip spaces inside or around every line,
+            see <a class="inline-link" href="../tools/remove-extra-spaces.html">Remove Extra Spaces</a>.)
           </p>
           <div class="example-box">
             <span class="example-label">Trim Before Comparing Example</span>
-            <span class="example-code">Input: " Notebook " / "Notebook" / "Pen"
-              Output (Trim ON): " Notebook " / "Pen" (1 duplicate removed)</span>
+            <span class="example-code">Input:            " Notebook " / "Notebook" / "Pen"
+Output (Trim ON): " Notebook " / "Pen" (1 duplicate removed)</span>
           </div>
 
           <h3>Removing Empty Lines</h3>
           <p>
-            Enabling <strong>Remove empty lines</strong> filters blank lines out of the final output so you end up with
-            a compact, unbroken list of unique entries.
+            Enabling <strong>Remove empty lines</strong> filters blank or whitespace-only lines out of the text before
+            comparing duplicates, so you end up with a compact, unbroken list of unique entries. Because blank lines are
+            filtered separately from repeated text entries, <strong>blank lines removed are counted separately from
+              duplicate lines removed</strong>.
           </p>
           <div class="example-box">
             <span class="example-label">Remove Empty Lines Example</span>
-            <span class="example-code">Input: "Task A" / "" / "Task B" / " " / "Task A"
-              Output (Remove Empty ON): "Task A" / "Task B" (Original: 5 | Duplicates removed: 1 | Remaining: 2)</span>
+            <span class="example-code">Input:  "Task A" / "" / "Task B" / " " / "Task A"
+Output (Remove Empty ON): "Task A" / "Task B"
+Counts: Original lines: 5 | Duplicate lines removed: 1 | Remaining lines: 2</span>
           </div>
+          <p>
+            In the example above, the 5 original lines contain 2 blank/whitespace-only lines (<code>""</code> and
+            <code>" "</code>) plus 1 duplicate <code>"Task A"</code>. Removing the 2 empty lines separately leaves 3
+            non-empty lines, and removing 1 duplicate leaves <strong>2 remaining lines</strong>.
+          </p>
 
-          <h2>7. Examples of Duplicate Line Removal</h2>
+          <h2>8. Examples of Duplicate Line Removal</h2>
           <p>
             Here is a realistic before-and-after example combining <strong>case-insensitive matching</strong>,
             <strong>trimming whitespace before comparison</strong>, and <strong>removing empty lines</strong> on a messy
@@ -316,25 +375,26 @@
           <div class="example-box">
             <span class="example-label">Before (6 Original Lines)</span>
             <span class="example-code">USB-C Cable
-              usb-c cable
-              USB-C Cable
+usb-c cable
+USB-C Cable
 
-              Laptop Stand
-              Laptop Stand</span>
+Laptop Stand
+Laptop Stand</span>
             <hr class="example-divider">
             <span class="example-label">After (Case-Insensitive + Trim Whitespace + Remove Empty Lines)</span>
             <span class="example-code">USB-C Cable
-              Laptop Stand
+Laptop Stand
 
-              Statistics: Original lines: 6 | Duplicate lines removed: 3 | Remaining lines: 2</span>
+Statistics: Original lines: 6 | Duplicate lines removed: 3 | Remaining lines: 2</span>
           </div>
           <p>
             Notice how <code>USB-C Cable</code> kept its original clean casing from line 1, both the lowercase and
-            space-padded variants were caught as duplicates, the blank line was removed, and <code>Laptop Stand</code>
-            appeared once.
+            space-padded variants were caught as duplicates, <code>Laptop Stand</code> appeared once, and the 1 blank
+            line was removed separately from the 3 duplicate text lines (<code>6 original &minus; 1 empty line &minus; 3
+              duplicates = 2 remaining</code>).
           </p>
 
-          <h2>8. Common Uses</h2>
+          <h2>9. Common Uses</h2>
           <ul>
             <li><strong>SEO keyword and tag lists:</strong> Merge keyword exports from multiple tools and eliminate
               overlapping phrases in seconds.</li>
@@ -351,7 +411,7 @@
                 Counter</a>.</li>
           </ul>
 
-          <h2>9. Important Things to Check</h2>
+          <h2>10. Important Things to Check</h2>
           <p>
             Before copying or downloading your cleaned list, double-check four settings that directly change the output:
           </p>
@@ -360,13 +420,14 @@
               separate or merge together.</li>
             <li><strong>Leading and trailing spaces:</strong> If two identical-looking lines were not merged, enable
               <em>Trim whitespace before comparing lines</em>—one line almost certainly has a trailing space.</li>
-            <li><strong>Blank lines:</strong> Turn on <em>Remove empty lines</em> when you want a tight list, or leave
-              it off if blank lines separate sections intentionally.</li>
+            <li><strong>Blank lines:</strong> Turn on <em>Remove empty lines</em> when you want a tight list (keeping in
+              mind empty lines removed are counted separately from duplicates), or leave it off if blank lines separate
+              sections intentionally.</li>
             <li><strong>Original line order:</strong> Keep <em>Keep the first occurrence</em> checked to preserve
               top-down order, or uncheck it if you prefer to retain the latest (bottom-most) occurrence instead.</li>
           </ul>
 
-          <h2>10. Frequently Asked Questions</h2>
+          <h2>11. Frequently Asked Questions</h2>
           <div class="faq-list" style="margin-top: 1rem;">
             <details class="faq-item">
               <summary class="faq-question">
