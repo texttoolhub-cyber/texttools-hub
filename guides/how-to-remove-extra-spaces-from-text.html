@@ -148,7 +148,7 @@
           <span class="guide-tag" style="margin-bottom: 0;">Text Cleaning Guide</span>
           <span>Published November 30, 2026</span>
           <span>&bull;</span>
-          <span>Approx. 7 min read</span>
+          <span>Approx. 8 min read</span>
         </div>
       </div>
     </section>
@@ -186,29 +186,23 @@ Welcome     to     TextTools Hub.       "</span>
           </div>
 
           <h2>3. Why Should You Remove Extra Spaces?</h2>
-          <h3>Improving Readability</h3>
           <p>
-            Consistent single spaces between words and clean paragraph breaks let readers scan lines smoothly without visual hiccups.
+            Extra whitespace is rarely just a cosmetic issue—it affects how text reads, fits, and behaves across software:
           </p>
 
-          <h3>Cleaning Copied Text</h3>
+          <h3>Improving Readability and Visual Polish</h3>
           <p>
-            Copying passages from PDF files, email threads, or formatted web pages frequently introduces hidden trailing spaces, non-breaking spaces, and awkward gaps that clutter plain-text editors.
+            Consistent single spaces between words and clean paragraph breaks let readers scan articles, newsletters, and reports without awkward gaps. Pairing clean spacing with consistent capitalization (see <a class="inline-link" href="how-to-convert-text-uppercase-lowercase.html">how to convert text to uppercase and lowercase</a>) keeps finished documents looking intentional.
           </p>
 
-          <h3>Preparing Documents</h3>
+          <h3>Cleaning Text Copied from PDFs, Emails, and Web Pages</h3>
           <p>
-            Before checking strict character limits in our <a class="inline-link" href="../tools/character-counter.html">Character Counter</a> or reviewing <a class="inline-link" href="word-count-vs-character-count.html">word count vs character count</a>, trimming wasted spaces ensures every counted character is meaningful content.
+            Copying passages from PDFs, formatted web pages, or email threads routinely pulls in hidden trailing spaces, tab characters, and non-breaking spaces. Stripping them before pasting into a CMS or document editor prevents unexpected line wraps and jagged alignment.
           </p>
 
-          <h3>Formatting Articles and Reports</h3>
+          <h3>Protecting Character Limits and Matching Lists</h3>
           <p>
-            Clean spacing keeps CMS drafts, newsletters, and reports consistent—especially when combined with proper capitalization covered in <a class="inline-link" href="how-to-convert-text-uppercase-lowercase.html">how to convert text to uppercase and lowercase</a>.
-          </p>
-
-          <h3>Organizing Text Data</h3>
-          <p>
-            Lists of names, tags, or URLs often fail to match properly when hidden leading or trailing spaces sit on individual lines. Cleaning whitespace first prevents subtle mismatches before sorting or deduplicating in a <a class="inline-link" href="../tools/duplicate-line-remover.html">Duplicate Line Remover</a>.
+            Spaces count toward <strong>Characters (with spaces)</strong>, so stray double spaces waste budget inside strict meta descriptions, titles, and web forms (verify limits in our <a class="inline-link" href="../tools/character-counter.html">Character Counter</a> or read <a class="inline-link" href="word-count-vs-character-count.html">word count vs character count</a>). In lists of names, tags, or URLs, invisible leading or trailing spaces also prevent identical items from matching cleanly in spreadsheets or a <a class="inline-link" href="../tools/duplicate-line-remover.html">Duplicate Line Remover</a>.
           </p>
 
           <h2>4. How to Remove Extra Spaces Manually</h2>
@@ -224,23 +218,32 @@ Welcome     to     TextTools Hub.       "</span>
             While manual editing is easy on short snippets, it becomes slow and easy to miss hidden trailing spaces once a document reaches several hundred words.
           </p>
 
-          <h2>5. How to Remove Extra Spaces Using Microsoft Word</h2>
+          <h2>5. How to Remove Extra Spaces Using Microsoft Word or Google Docs</h2>
           <p>
-            Microsoft Word's <strong>Find and Replace</strong> tool can clean repeated spaces in bulk without editing every line by hand:
+            Built-in <strong>Find and Replace</strong> tools clean repeated spaces in bulk without editing every line by hand.
           </p>
+
+          <h3>Microsoft Word</h3>
           <ol>
-            <li>Press <code>Ctrl + H</code> (or <code>Cmd + H</code> on Mac) to open <strong>Find and Replace</strong>.</li>
+            <li>Press <code>Ctrl + H</code> on Windows—or <code>Control + H</code> on macOS (or open <strong>Edit &rarr; Find &rarr; Replace</strong> from the top menu)—to display Find and Replace. (Avoid <code>Command + H</code> on a Mac, which hides the Word window instead.)</li>
             <li>In <strong>Find what</strong>, type two regular spaces (<code>  </code>). In <strong>Replace with</strong>, type one space (<code> </code>).</li>
             <li>Click <strong>Replace All</strong>. If your text contained three or more consecutive spaces, click <strong>Replace All</strong> again until Word reports <em>0 replacements</em>.</li>
-            <li>To clean tabs or mixed whitespace, open <strong>More &gt;&gt;</strong> (or enter special codes): <code>^t</code> finds tab characters, <code>^p^p</code> finds blank paragraph breaks, and <code>^w</code> matches runs of spaces and tabs together.</li>
+            <li>To clean tabs, non-breaking spaces, or extra paragraph breaks, use Word's special codes under <strong>More &gt;&gt;</strong>: <code>^t</code> finds tab characters, <code>^s</code> finds non-breaking spaces, <code>^p^p</code> finds consecutive paragraph breaks, and <code>^w</code> matches runs of spaces and tabs together.</li>
+          </ol>
+
+          <h3>Google Docs</h3>
+          <ol>
+            <li>Press <code>Ctrl + H</code> on Windows/ChromeOS or <code>Cmd + Shift + H</code> on Mac (or click <strong>Edit &rarr; Find and replace</strong>).</li>
+            <li>Check <strong>Match using regular expressions</strong>.</li>
+            <li>In <strong>Find</strong>, type <code> {2,}</code> (one regular space followed by <code>{2,}</code>) to match two or more consecutive regular spaces. In <strong>Replace with</strong>, type a single regular space (<code> </code>), then click <strong>Replace all</strong>.</li>
           </ol>
           <p>
-            Note that Find and Replace results depend on the exact type of whitespace in your document: replacing two regular spaces will not catch non-breaking spaces (<code>^s</code>) or tab characters (<code>^t</code>) unless you search for them specifically.
+            Keep in mind that Google Docs' <em>Replace with</em> box inserts literal text only, and standard space searches in Word or Docs will not catch hidden non-breaking spaces unless you target them specifically.
           </p>
 
           <h2>6. How to Remove Extra Spaces Online</h2>
           <p>
-            When you are editing inside a browser form, CMS, email composer, or plain-text notes without Find and Replace shortcuts, an online text cleaner finishes the job in one paste. Browser-based cleaners let you preview the cleaned result alongside live word and character counts while keeping your original text untouched in a separate panel—all locally inside your browser.
+            When you are editing inside a browser form, CMS, email composer, or plain-text notes without Find and Replace tools, an online text cleaner finishes the job in one paste. Browser-based cleaners let you preview the cleaned result alongside live word and character counts while keeping your original text untouched in a separate panel—all locally inside your browser.
           </p>
 
           <div class="article-cta-box" role="region" aria-label="Remove Extra Spaces tool call to action">
@@ -251,14 +254,14 @@ Welcome     to     TextTools Hub.       "</span>
             <a class="btn btn-primary" href="../tools/remove-extra-spaces.html">Open Remove Extra Spaces Tool</a>
           </div>
 
-          <h2>7. Explain Different Text Cleaning Options</h2>
+          <h2>7. Text Cleaning Options Explained</h2>
           <p>
-            Different cleanup tasks require different rules. Rather than running one blind replacement, you can pick individual options—or combine standard rules—depending on what your text needs:
+            Different cleanup tasks require different rules. Rather than running one blind replacement, you can toggle individual options—or click <strong>Remove All Unnecessary Whitespace</strong> to apply the standard cleanup rules together (which also trims blank lines at the very start and end of your text):
           </p>
 
           <h3>Remove Extra Spaces Between Words</h3>
           <p>
-            Collapses two or more spaces between words into one single space while keeping line breaks intact.
+            Collapses two or more consecutive spaces between words into one single space while keeping line breaks intact.
           </p>
           <div class="example-box">
             <span class="example-label">Example</span>
@@ -285,25 +288,38 @@ Welcome     to     TextTools Hub.       "</span>
 
           <h3>Remove Extra Blank Lines</h3>
           <p>
-            Replaces multiple consecutive blank lines with one single blank line so normal paragraph separation stays readable.
+            Reduces multiple consecutive empty lines down to a single blank line so normal paragraph separation stays readable without deleting paragraph breaks.
           </p>
           <div class="example-box">
-            <span class="example-label">Example</span>
-            <span class="example-code">"Line 1\n\n\nLine 2" &rarr; "Line 1\n\nLine 2"</span>
+            <span class="example-label">Before (2 Blank Lines Between Paragraphs)</span>
+            <span class="example-code">First paragraph.
+
+
+Second paragraph.</span>
+            <hr class="example-divider">
+            <span class="example-label">After (1 Clean Blank Line Between Paragraphs)</span>
+            <span class="example-code">First paragraph.
+
+Second paragraph.</span>
           </div>
 
           <h3>Remove Tabs</h3>
           <p>
-            Strips outer tab characters and converts inline tabs into a single space so separated words do not run together.
+            Strips tab characters at the beginning or end of lines and converts inline tabs (often copied from tables or spreadsheets, shown as <code>[TAB]</code> below) into a single regular space so adjacent words do not run together.
           </p>
           <div class="example-box">
             <span class="example-label">Example</span>
-            <span class="example-code">"\tCol1\t\tCol2\t" &rarr; "Col1 Col2"</span>
+            <span class="example-code">[TAB]Col1[TAB][TAB]Col2[TAB] &rarr; Col1 Col2</span>
           </div>
+
+          <h3>Why Non-Breaking Spaces Often Stick Around</h3>
+          <p>
+            Web pages, emails, and PDFs sometimes insert a special <strong>non-breaking space</strong> (written as <code>&amp;nbsp;</code> in HTML) to keep two words on the same line. Even though it looks identical to an ordinary space on screen, many basic cleaners and spreadsheet formulas such as Excel's <code>TRIM()</code> ignore non-breaking spaces because they only target standard space characters. In TextTools Hub's <a class="inline-link" href="../tools/remove-extra-spaces.html">Remove Extra Spaces</a> tool, the space-cleaning options automatically handle both regular spaces and non-breaking spaces.
+          </p>
 
           <h3>Remove All Spaces (vs. Removing Extra Spaces)</h3>
           <p>
-            <strong>Removing extra spaces</strong> preserves one normal space between words so your text stays readable. By contrast, <strong>Remove All Spaces</strong> strips <em>every</em> regular space character completely while keeping punctuation and line breaks—useful only for compact identifiers, hashtags, or testing space-free strings, not normal prose.
+            <strong>Removing extra spaces</strong> preserves one normal space between words so your text stays readable. By contrast, <strong>Remove All Spaces</strong> deletes <em>every</em> space character on each line while keeping punctuation and line breaks—useful only for compact identifiers, hashtags, or testing space-free strings, not normal prose.
           </p>
           <div class="example-box">
             <span class="example-label">Example (Remove All Spaces)</span>
