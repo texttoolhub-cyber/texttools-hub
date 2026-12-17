@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#F7EBCB">
   <title>Typing Speed Test &amp; Practice — Free Online WPM Test — TextTools Hub</title>
-  <meta name="description" content="Test and improve your typing speed and accuracy with 1-minute, 3-minute, 5-minute, and untimed practice modes. Track live WPM and character feedback privately.">
+  <meta name="description" content="Test and improve your typing speed and accuracy with 1-minute, 3-minute, 5-minute, and untimed practice modes. Learn proper QWERTY finger placement and track live WPM privately.">
   <meta property="og:title" content="Typing Speed Test &amp; Practice — Free Online WPM Test — TextTools Hub">
-  <meta property="og:description" content="Test and improve your typing speed and accuracy with 1-minute, 3-minute, 5-minute, and untimed practice modes. Track live WPM and character feedback privately.">
+  <meta property="og:description" content="Test and improve your typing speed and accuracy with 1-minute, 3-minute, 5-minute, and untimed practice modes. Learn proper QWERTY finger placement and track live WPM privately.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TextTools Hub">
   <meta property="og:url" content="https://texttools-hub.pages.dev/tools/typing-speed-test.html">
@@ -49,7 +51,7 @@
         "name": "Why can I not switch the paragraph while typing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Once you type your first character, paragraph controls lock to protect your active session from accidental resets. Click Reset to unlock and pick another passage, or finish the test to use New Text."
+          "text": "Once you type your first character, paragraph controls lock to protect your active session from accidental resets. Click Restart to unlock and pick another passage, or finish the test to use New Text."
         }
       },
       {
@@ -101,59 +103,43 @@
   </header>
 
   <main id="main-content">
-    <section class="tool-page-banner" aria-labelledby="typing-test-heading">
+    <section class="tool-page-banner typing-page-banner" aria-labelledby="typing-test-heading">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <ol class="breadcrumb-list">
-            <li class="breadcrumb-item"><a class="breadcrumb-link" href="../index.html">Home</a></li>
-            <li class="breadcrumb-item"><a class="breadcrumb-link" href="../index.html#popular-tools">Free Tools</a></li>
-            <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Typing Speed Test &amp; Practice</span></li>
-          </ol>
-        </nav>
+        <div class="typing-banner-top">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol class="breadcrumb-list">
+              <li class="breadcrumb-item"><a class="breadcrumb-link" href="../index.html">Home</a></li>
+              <li class="breadcrumb-item"><a class="breadcrumb-link" href="../index.html#popular-tools">Free Tools</a></li>
+              <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Typing Speed Test &amp; Practice</span></li>
+            </ol>
+          </nav>
+          <a class="typing-guide-anchor" href="#finger-placement-guide">
+            Learn Proper Finger Placement
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+        </div>
 
         <h1 id="typing-test-heading" class="page-title">Typing Speed Test &amp; Practice</h1>
         <p class="page-subtitle">
-          Measure your Words Per Minute (WPM) and typing accuracy with instant character feedback across 1-minute, 3-minute, 5-minute, and untimed practice modes.
+          Practice touch typing and measure live WPM and accuracy across 1-minute, 3-minute, 5-minute, and untimed sessions—privately in your browser.
         </p>
       </div>
     </section>
 
-    <section class="tool-workspace-section" aria-label="Typing Speed Test Workspace">
+    <section class="tool-workspace-section typing-workspace-section" aria-label="Typing Speed Test Workspace">
       <div class="container">
-        <div class="tool-workspace">
-          <!-- Live Statistics Grid -->
-          <div id="tst-stats" class="tool-stats-grid tool-stats-grid--five" aria-live="polite" aria-atomic="true">
-            <div class="stat-card stat-card--primary">
-              <span id="tst-wpm" class="stat-value">0</span>
-              <span class="stat-label">WPM</span>
-            </div>
-            <div class="stat-card">
-              <span id="tst-accuracy" class="stat-value">0%</span>
-              <span class="stat-label">Accuracy</span>
-            </div>
-            <div class="stat-card">
-              <span id="tst-correct" class="stat-value">0</span>
-              <span class="stat-label">Correct Characters</span>
-            </div>
-            <div class="stat-card">
-              <span id="tst-incorrect" class="stat-value">0</span>
-              <span class="stat-label">Incorrect Characters</span>
-            </div>
-            <div class="stat-card">
-              <span id="tst-timer" class="stat-value stat-value--text">1:00</span>
-              <span id="tst-timer-label" class="stat-label">Time Remaining</span>
-            </div>
-          </div>
-
-          <!-- Test Duration, Practice Mode & Passage Selector -->
-          <div class="limit-card" role="region" aria-labelledby="tst-mode-heading">
-            <div class="limit-header">
-              <div class="limit-title-row">
-                <h2 id="tst-mode-heading" class="limit-title">Test Mode &amp; Practice Passage</h2>
-                <span id="tst-mode-display" class="limit-summary">1-Minute Test</span>
-              </div>
-
-              <div class="limit-controls">
+        <div class="tool-workspace typing-workspace">
+          <!-- Mode, Duration & Passage Toolbar -->
+          <div class="limit-card typing-controls-card" role="region" aria-labelledby="tst-mode-heading">
+            <div class="typing-controls-top">
+              <div class="typing-mode-group">
+                <div class="typing-mode-heading-row">
+                  <h2 id="tst-mode-heading" class="limit-title">Test Duration &amp; Mode</h2>
+                  <span id="tst-mode-display" class="typing-mode-pill">1-Minute Test</span>
+                </div>
                 <div class="limit-presets" role="group" aria-label="Typing test duration or practice mode">
                   <button type="button" class="limit-preset-btn tst-mode-btn is-active" data-mode="60" aria-pressed="true">1 Minute</button>
                   <button type="button" class="limit-preset-btn tst-mode-btn" data-mode="180" aria-pressed="false">3 Minutes</button>
@@ -161,45 +147,79 @@
                   <button type="button" class="limit-preset-btn tst-mode-btn" data-mode="practice" aria-pressed="false">Practice (No Timer)</button>
                 </div>
               </div>
-            </div>
 
-            <div class="typing-passage-row">
-              <div class="typing-select-group">
-                <label class="limit-custom-label" for="tst-passage-select">Passage:</label>
-                <select id="tst-passage-select" class="typing-select" aria-label="Select practice paragraph"></select>
-                <button type="button" id="tst-change-text-btn" class="btn btn-secondary">Change Text</button>
+              <div class="typing-passage-group">
+                <div class="typing-select-group">
+                  <label class="limit-custom-label" for="tst-passage-select">Passage:</label>
+                  <select id="tst-passage-select" class="typing-select" aria-label="Select practice paragraph"></select>
+                  <button type="button" id="tst-change-text-btn" class="btn btn-secondary typing-btn-compact">Change Text</button>
+                </div>
+                <span id="tst-lock-note" class="typing-lock-note">Select a passage or click Change Text before starting.</span>
               </div>
-              <span id="tst-lock-note" class="typing-lock-note">Select a passage or click Change Text before starting.</span>
+            </div>
+          </div>
+
+          <!-- Live Statistics Grid -->
+          <div id="tst-stats" class="tool-stats-grid tool-stats-grid--five typing-stats-grid" aria-live="polite" aria-atomic="true">
+            <div class="stat-card stat-card--primary">
+              <span id="tst-wpm" class="stat-value">0</span>
+              <span class="stat-label">Live WPM</span>
+            </div>
+            <div class="stat-card">
+              <span id="tst-accuracy" class="stat-value">0%</span>
+              <span class="stat-label">Accuracy</span>
+            </div>
+            <div class="stat-card">
+              <span id="tst-correct" class="stat-value typing-stat-correct">0</span>
+              <span class="stat-label">Correct Characters</span>
+            </div>
+            <div id="tst-errors-card" class="stat-card">
+              <span id="tst-incorrect" class="stat-value typing-stat-errors">0</span>
+              <span class="stat-label">Errors</span>
+            </div>
+            <div class="stat-card typing-stat-timer-card">
+              <div class="typing-timer-top">
+                <span id="tst-timer" class="stat-value stat-value--text">1:00</span>
+                <span id="tst-duration-badge" class="typing-duration-badge">1 min</span>
+              </div>
+              <span id="tst-timer-label" class="stat-label">Time Remaining</span>
             </div>
           </div>
 
           <!-- Results Panel (shown when finished) -->
-          <div id="tst-results" class="typing-results-card" role="region" aria-labelledby="tst-results-heading" aria-live="polite" hidden>
+          <div id="tst-results" class="typing-results-card" role="region" aria-labelledby="tst-results-heading" aria-live="polite" tabindex="-1" hidden>
             <div class="typing-results-header">
-              <h2 id="tst-results-heading" class="typing-results-title">Test Results</h2>
+              <div>
+                <h2 id="tst-results-heading" class="typing-results-title">Session Complete — Your Typing Results</h2>
+                <p id="tst-result-message" class="typing-results-feedback">Great effort! Keep practicing to build steady rhythm and accuracy.</p>
+              </div>
               <span id="tst-result-mode" class="typing-results-mode">1-Minute Test</span>
             </div>
 
             <div class="typing-results-grid">
-              <div class="typing-result-item">
+              <div class="typing-result-item typing-result-item--highlight">
                 <span id="tst-result-wpm" class="typing-result-value typing-result-value--accent">0</span>
-                <span class="typing-result-label">Final WPM</span>
+                <span class="typing-result-label">Words Per Minute (WPM)</span>
               </div>
               <div class="typing-result-item">
                 <span id="tst-result-accuracy" class="typing-result-value">0%</span>
-                <span class="typing-result-label">Accuracy</span>
+                <span class="typing-result-label">Typing Accuracy</span>
               </div>
               <div class="typing-result-item">
-                <span id="tst-result-correct" class="typing-result-value">0</span>
+                <span id="tst-result-correct" class="typing-result-value typing-stat-correct">0</span>
                 <span class="typing-result-label">Correct Characters</span>
               </div>
               <div class="typing-result-item">
-                <span id="tst-result-incorrect" class="typing-result-value">0</span>
+                <span id="tst-result-incorrect" class="typing-result-value typing-stat-errors">0</span>
                 <span class="typing-result-label">Incorrect Characters</span>
               </div>
               <div class="typing-result-item">
+                <span id="tst-result-total" class="typing-result-value">0</span>
+                <span class="typing-result-label">Total Characters Typed</span>
+              </div>
+              <div class="typing-result-item">
                 <span id="tst-result-duration" class="typing-result-value">0:00</span>
-                <span class="typing-result-label">Test Duration</span>
+                <span class="typing-result-label">Completion Time</span>
               </div>
             </div>
 
@@ -209,10 +229,22 @@
             </div>
           </div>
 
-          <!-- Prompt & Typing Editor -->
-          <div class="tool-editor-card">
-            <div class="counter-toolbar">
-              <span id="tst-prompt-label" class="counter-label">Type the passage below</span>
+          <!-- Main Typing Card: Passage & Input Area -->
+          <div id="tst-editor-card" class="tool-editor-card typing-editor-card">
+            <!-- Quick How-to-Start Strip -->
+            <div class="typing-howto-strip" aria-label="How to start the typing test">
+              <span class="typing-howto-heading">How to start:</span>
+              <ol class="typing-howto-steps">
+                <li><span class="typing-step-num">1</span> Select a test duration.</li>
+                <li><span class="typing-step-num">2</span> Read the displayed passage.</li>
+                <li><span class="typing-step-num">3</span> Click or tap the typing area.</li>
+                <li><span class="typing-step-num">4</span> Start typing the passage.</li>
+                <li><span class="typing-step-num">5</span> Watch your speed and accuracy update.</li>
+              </ol>
+            </div>
+
+            <div class="counter-toolbar typing-toolbar">
+              <span id="tst-prompt-label" class="counter-label">Passage to Type</span>
               <span id="tst-status-label" class="counter-hint">Timer starts automatically when you type the first character.</span>
             </div>
 
@@ -223,43 +255,318 @@
               aria-labelledby="tst-prompt-label"
             ></div>
 
-            <div class="counter-toolbar">
-              <label class="counter-label" for="tst-input">Your typing area</label>
+            <!-- Visual Progress Bar -->
+            <div class="typing-progress-wrapper">
+              <div
+                id="tst-progress-bar"
+                class="typing-progress-track"
+                role="progressbar"
+                aria-label="Passage completion progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div id="tst-progress-fill" class="typing-progress-fill"></div>
+              </div>
+              <div class="typing-progress-meta">
+                <span id="tst-progress-label">0 / 0 characters typed</span>
+                <span id="tst-progress-percent" class="typing-progress-percent">0% complete</span>
+              </div>
+            </div>
+
+            <div class="counter-toolbar typing-input-toolbar">
+              <label class="counter-label" for="tst-input">Your Typing Area</label>
               <span class="counter-hint">Runs locally in your browser — no account required</span>
             </div>
 
             <textarea
               id="tst-input"
               class="counter-textarea typing-input"
-              placeholder="Click here and start typing the text shown above..."
-              rows="5"
+              placeholder="Click here or press Start, then begin typing the passage shown above..."
+              rows="4"
               spellcheck="false"
               autocomplete="off"
               autocapitalize="off"
               aria-describedby="tst-progress-label"
             ></textarea>
 
-            <div class="typing-progress-meta">
-              <span id="tst-progress-label">0 / 0 characters typed</span>
-            </div>
-
-            <div class="tool-actions-bar">
+            <div class="tool-actions-bar typing-actions-bar">
               <div class="tool-buttons">
+                <button type="button" id="tst-start-btn" class="btn btn-primary">
+                  Start Test
+                </button>
                 <button type="button" id="tst-restart-btn" class="btn btn-secondary">
-                  Reset
+                  Restart
                 </button>
                 <button type="button" id="tst-finish-btn" class="btn btn-primary" hidden>
                   Finish Practice
                 </button>
               </div>
+              <span class="typing-legend-inline" aria-hidden="true">
+                <span class="typing-legend-chip typing-legend-chip--correct">Correct</span>
+                <span class="typing-legend-chip typing-legend-chip--current">Next key</span>
+                <span class="typing-legend-chip typing-legend-chip--incorrect">Error</span>
+              </span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Finger Placement Learning Guide -->
+    <section id="finger-placement-guide" class="section section-muted finger-guide-section" aria-labelledby="finger-guide-heading">
+      <div class="container">
+        <div class="section-header finger-guide-header">
+          <span class="hero-eyebrow">Beginner Touch-Typing Guide</span>
+          <h2 id="finger-guide-heading" class="section-title">Learn Proper Finger Placement</h2>
+          <p class="section-subtitle">
+            Learning which finger presses each key builds smooth muscle memory so you can type faster with fewer errors—without looking down at the keyboard.
+          </p>
+        </div>
+
+        <!-- Visual QWERTY Keyboard Diagram -->
+        <div class="keyboard-guide-card">
+          <div class="keyboard-guide-top">
+            <div>
+              <h3 class="keyboard-guide-title">Color-Coded QWERTY Keyboard Map</h3>
+              <p id="tst-finger-tip" class="keyboard-finger-tip" aria-live="polite">
+                Hover, tap, or focus any key or finger below to highlight its zone. Notice the raised bumps on <strong>F</strong> and <strong>J</strong>.
+              </p>
+            </div>
+            <button type="button" id="tst-finger-reset-btn" class="btn btn-secondary typing-btn-compact" hidden>Show All Keys</button>
+          </div>
+
+          <div class="keyboard-scroll-frame" tabindex="0" aria-label="Visual QWERTY finger placement keyboard diagram">
+            <div id="tst-keyboard-diagram" class="keyboard-diagram">
+              <!-- Row 1: Number Row -->
+              <div class="kb-row">
+                <button type="button" class="kb-key kb-key--lp" data-finger="lp" aria-label="Backtick and tilde, Left Pinky"><span class="kb-sub">~</span><span>`</span></button>
+                <button type="button" class="kb-key kb-key--lp" data-finger="lp" aria-label="1, Left Pinky"><span class="kb-sub">!</span><span>1</span></button>
+                <button type="button" class="kb-key kb-key--lr" data-finger="lr" aria-label="2, Left Ring Finger"><span class="kb-sub">@</span><span>2</span></button>
+                <button type="button" class="kb-key kb-key--lm" data-finger="lm" aria-label="3, Left Middle Finger"><span class="kb-sub">#</span><span>3</span></button>
+                <button type="button" class="kb-key kb-key--li" data-finger="li" aria-label="4, Left Index Finger"><span class="kb-sub">$</span><span>4</span></button>
+                <button type="button" class="kb-key kb-key--li" data-finger="li" aria-label="5, Left Index Finger"><span class="kb-sub">%</span><span>5</span></button>
+                <button type="button" class="kb-key kb-key--ri" data-finger="ri" aria-label="6, Right Index Finger"><span class="kb-sub">^</span><span>6</span></button>
+                <button type="button" class="kb-key kb-key--ri" data-finger="ri" aria-label="7, Right Index Finger"><span class="kb-sub">&amp;</span><span>7</span></button>
+                <button type="button" class="kb-key kb-key--rm" data-finger="rm" aria-label="8, Right Middle Finger"><span class="kb-sub">*</span><span>8</span></button>
+                <button type="button" class="kb-key kb-key--rr" data-finger="rr" aria-label="9, Right Ring Finger"><span class="kb-sub">(</span><span>9</span></button>
+                <button type="button" class="kb-key kb-key--rp" data-finger="rp" aria-label="0, Right Pinky"><span class="kb-sub">)</span><span>0</span></button>
+                <button type="button" class="kb-key kb-key--rp" data-finger="rp" aria-label="Hyphen and underscore, Right Pinky"><span class="kb-sub">_</span><span>-</span></button>
+                <button type="button" class="kb-key kb-key--rp" data-finger="rp" aria-label="Equals and plus, Right Pinky"><span class="kb-sub">+</span><span>=</span></button>
+                <button type="button" class="kb-key kb-key--rp kb-key--wide-2" data-finger="rp" aria-label="Backspace, Right Pinky"><span>Backspace</span></button>
+              </div>
+
+              <!-- Row 2: Top Letter Row -->
+              <div class="kb-row">
+                <button type="button" class="kb-key kb-key--lp kb-key--wide-15" data-finger="lp" aria-label="Tab, Left Pinky"><span>Tab</span></button>
+                <button type="button" class="kb-key kb-key--lp" data-finger="lp" aria-label="Q, Left Pinky"><span>Q</span></button>
+                <button type="button" class="kb-key kb-key--lr" data-finger="lr" aria-label="W, Left Ring Finger"><span>W</span></button>
+                <button type="button" class="kb-key kb-key--lm" data-finger="lm" aria-label="E, Left Middle Finger"><span>E</span></button>
+                <button type="button" class="kb-key kb-key--li" data-finger="li" aria-label="R, Left Index Finger"><span>R</span></button>
+                <button type="button" class="kb-key kb-key--li" data-finger="li" aria-label="T, Left Index Finger"><span>T</span></button>
+                <button type="button" class="kb-key kb-key--ri" data-finger="ri" aria-label="Y, Right Index Finger"><span>Y</span></button>
+                <button type="button" class="kb-key kb-key--ri" data-finger="ri" aria-label="U, Right Index Finger"><span>U</span></button>
+                <button type="button" class="kb-key kb-key--rm" data-finger="rm" aria-label="I, Right Middle Finger"><span>I</span></button>
+                <button type="button" class="kb-key kb-key--rr" data-finger="rr" aria-label="O, Right Ring Finger"><span>O</span></button>
+                <button type="button" class="kb-key kb-key--rp" data-finger="rp" aria-label="P, Right Pinky"><span>P</span></button>
+                <button type="button" class="kb-key kb-key--rp" data-finger="rp" aria-label="Left bracket, Right Pinky"><span class="kb-sub">{</span><span>[</span></button>
+                <button type="button" class="kb-key kb-key--rp" data-finger="rp" aria-label="Right bracket, Right Pinky"><span class="kb-sub">}</span><span>]</span></button>
+                <button type="button" class="kb-key kb-key--rp kb-key--wide-15" data-finger="rp" aria-label="Backslash, Right Pinky"><span class="kb-sub">|</span><span>\</span></button>
+              </div>
+
+              <!-- Row 3: Home Row (Highlighted) -->
+              <div class="kb-row kb-row--home">
+                <button type="button" class="kb-key kb-key--lp kb-key--wide-175" data-finger="lp" aria-label="Caps Lock, Left Pinky"><span>Caps</span></button>
+                <button type="button" class="kb-key kb-key--lp kb-key--home" data-finger="lp" aria-label="A, Home Row, Left Pinky"><span>A</span><span class="key-home-dot" aria-hidden="true"></span></button>
+                <button type="button" class="kb-key kb-key--lr kb-key--home" data-finger="lr" aria-label="S, Home Row, Left Ring Finger"><span>S</span><span class="key-home-dot" aria-hidden="true"></span></button>
+                <button type="button" class="kb-key kb-key--lm kb-key--home" data-finger="lm" aria-label="D, Home Row, Left Middle Finger"><span>D</span><span class="key-home-dot" aria-hidden="true"></span></button>
+                <button type="button" class="kb-key kb-key--li kb-key--home kb-key--anchor" data-finger="li" aria-label="F, Home Row Anchor with raised bump, Left Index Finger"><span>F</span><span class="key-bump" aria-hidden="true"></span></button>
+                <button type="button" class="kb-key kb-key--li" data-finger="li" aria-label="G, Left Index Finger"><span>G</span></button>
+                <button type="button" class="kb-key kb-key--ri" data-finger="ri" aria-label="H, Right Index Finger"><span>H</span></button>
+                <button type="button" class="kb-key kb-key--ri kb-key--home kb-key--anchor" data-finger="ri" aria-label="J, Home Row Anchor with raised bump, Right Index Finger"><span>J</span><span class="key-bump" aria-hidden="true"></span></button>
+                <button type="button" class="kb-key kb-key--rm kb-key--home" data-finger="rm" aria-label="K, Home Row, Right Middle Finger"><span>K</span><span class="key-home-dot" aria-hidden="true"></span></button>
+                <button type="button" class="kb-key kb-key--rr kb-key--home" data-finger="rr" aria-label="L, Home Row, Right Ring Finger"><span>L</span><span class="key-home-dot" aria-hidden="true"></span></button>
+                <button type="button" class="kb-key kb-key--rp kb-key--home" data-finger="rp" aria-label="Semicolon, Home Row, Right Pinky"><span class="kb-sub">:</span><span>;</span><span class="key-home-dot" aria-hidden="true"></span></button>
+                <button type="button" class="kb-key kb-key--rp" data-finger="rp" aria-label="Apostrophe and quote, Right Pinky"><span class="kb-sub">&quot;</span><span>&apos;</span></button>
+                <button type="button" class="kb-key kb-key--rp kb-key--wide-225" data-finger="rp" aria-label="Enter, Right Pinky"><span>Enter</span></button>
+              </div>
+
+              <!-- Row 4: Bottom Row -->
+              <div class="kb-row">
+                <button type="button" class="kb-key kb-key--lp kb-key--wide-225" data-finger="lp" aria-label="Left Shift, Left Pinky"><span>Shift</span></button>
+                <button type="button" class="kb-key kb-key--lp" data-finger="lp" aria-label="Z, Left Pinky"><span>Z</span></button>
+                <button type="button" class="kb-key kb-key--lr" data-finger="lr" aria-label="X, Left Ring Finger"><span>X</span></button>
+                <button type="button" class="kb-key kb-key--lm" data-finger="lm" aria-label="C, Left Middle Finger"><span>C</span></button>
+                <button type="button" class="kb-key kb-key--li" data-finger="li" aria-label="V, Left Index Finger"><span>V</span></button>
+                <button type="button" class="kb-key kb-key--li" data-finger="li" aria-label="B, Left Index Finger"><span>B</span></button>
+                <button type="button" class="kb-key kb-key--ri" data-finger="ri" aria-label="N, Right Index Finger"><span>N</span></button>
+                <button type="button" class="kb-key kb-key--ri" data-finger="ri" aria-label="M, Right Index Finger"><span>M</span></button>
+                <button type="button" class="kb-key kb-key--rm" data-finger="rm" aria-label="Comma, Right Middle Finger"><span class="kb-sub">&lt;</span><span>,</span></button>
+                <button type="button" class="kb-key kb-key--rr" data-finger="rr" aria-label="Period, Right Ring Finger"><span class="kb-sub">&gt;</span><span>.</span></button>
+                <button type="button" class="kb-key kb-key--rp" data-finger="rp" aria-label="Forward slash and question mark, Right Pinky"><span class="kb-sub">?</span><span>/</span></button>
+                <button type="button" class="kb-key kb-key--rp kb-key--wide-275" data-finger="rp" aria-label="Right Shift, Right Pinky"><span>Shift</span></button>
+              </div>
+
+              <!-- Row 5: Spacebar Row -->
+              <div class="kb-row">
+                <span class="kb-key kb-key--mod kb-key--wide-15" aria-hidden="true">Ctrl</span>
+                <span class="kb-key kb-key--mod" aria-hidden="true">Alt</span>
+                <button type="button" class="kb-key kb-key--th kb-key--space" data-finger="th" aria-label="Spacebar, Left or Right Thumb"><span>Spacebar (Thumbs)</span></button>
+                <span class="kb-key kb-key--mod" aria-hidden="true">Alt</span>
+                <span class="kb-key kb-key--mod kb-key--wide-15" aria-hidden="true">Ctrl</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="keyboard-mobile-hint" aria-hidden="true">Swipe horizontally on smaller screens to view all keys.</p>
+
+          <!-- Home Row & Bump Callout Bar -->
+          <div class="home-row-callout">
+            <div class="home-row-badge">Home Row Anchors</div>
+            <p>
+              <strong>A, S, D, F</strong> (left hand) and <strong>J, K, L, ;</strong> (right hand) form the <strong>Home Row</strong>. Feel the small <strong>raised bumps on F and J</strong> with your left and right index fingers so you can position both hands accurately without looking at the keys.
+            </p>
+          </div>
+        </div>
+
+        <!-- Separate Left-Hand & Right-Hand Finger Assignments -->
+        <div class="hand-assignments-grid">
+          <div class="hand-card">
+            <div class="hand-card-header">
+              <h3 class="hand-card-title">Left-Hand Finger Assignments</h3>
+              <span class="hand-card-home">Home Keys: A &bull; S &bull; D &bull; F</span>
+            </div>
+            <ul class="finger-list">
+              <li>
+                <button type="button" class="finger-item" data-finger="lp">
+                  <span class="finger-swatch finger-swatch--lp" aria-hidden="true"></span>
+                  <span class="finger-info">
+                    <strong>Left Pinky</strong>
+                    <span>Home: <b>A</b> &mdash; Keys: <code>` 1 Q A Z</code>, <code>Tab</code>, <code>Caps</code>, left <code>Shift</code></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="finger-item" data-finger="lr">
+                  <span class="finger-swatch finger-swatch--lr" aria-hidden="true"></span>
+                  <span class="finger-info">
+                    <strong>Left Ring Finger</strong>
+                    <span>Home: <b>S</b> &mdash; Keys: <code>2 W S X</code></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="finger-item" data-finger="lm">
+                  <span class="finger-swatch finger-swatch--lm" aria-hidden="true"></span>
+                  <span class="finger-info">
+                    <strong>Left Middle Finger</strong>
+                    <span>Home: <b>D</b> &mdash; Keys: <code>3 E D C</code></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="finger-item" data-finger="li">
+                  <span class="finger-swatch finger-swatch--li" aria-hidden="true"></span>
+                  <span class="finger-info">
+                    <strong>Left Index Finger (Bump)</strong>
+                    <span>Home: <b>F</b> (raised bump) &mdash; Keys: <code>4 5 R T F G V B</code></span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hand-card">
+            <div class="hand-card-header">
+              <h3 class="hand-card-title">Right-Hand Finger Assignments</h3>
+              <span class="hand-card-home">Home Keys: J &bull; K &bull; L &bull; ;</span>
+            </div>
+            <ul class="finger-list">
+              <li>
+                <button type="button" class="finger-item" data-finger="ri">
+                  <span class="finger-swatch finger-swatch--ri" aria-hidden="true"></span>
+                  <span class="finger-info">
+                    <strong>Right Index Finger (Bump)</strong>
+                    <span>Home: <b>J</b> (raised bump) &mdash; Keys: <code>6 7 Y U H J N M</code></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="finger-item" data-finger="rm">
+                  <span class="finger-swatch finger-swatch--rm" aria-hidden="true"></span>
+                  <span class="finger-info">
+                    <strong>Right Middle Finger</strong>
+                    <span>Home: <b>K</b> &mdash; Keys: <code>8 I K ,</code></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="finger-item" data-finger="rr">
+                  <span class="finger-swatch finger-swatch--rr" aria-hidden="true"></span>
+                  <span class="finger-info">
+                    <strong>Right Ring Finger</strong>
+                    <span>Home: <b>L</b> &mdash; Keys: <code>9 O L .</code></span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="finger-item" data-finger="rp">
+                  <span class="finger-swatch finger-swatch--rp" aria-hidden="true"></span>
+                  <span class="finger-info">
+                    <strong>Right Pinky</strong>
+                    <span>Home: <b>;</b> &mdash; Keys: <code>0 - = P [ ] \ ; ' /</code>, <code>Backspace</code>, <code>Enter</code>, right <code>Shift</code></span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="thumb-assignment-bar">
+          <button type="button" class="finger-item finger-item--thumb" data-finger="th">
+            <span class="finger-swatch finger-swatch--th" aria-hidden="true"></span>
+            <span class="finger-info">
+              <strong>Both Thumbs &mdash; Spacebar</strong>
+              <span>Rest both thumbs lightly just above the Spacebar and tap it with whichever thumb feels most natural—most typists consistently use their dominant thumb.</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Beginner Posture & Technique Tips -->
+        <div class="typing-tips-grid">
+          <article class="typing-tip-card">
+            <h3 class="typing-tip-title">1. How to Position Both Hands</h3>
+            <p class="typing-tip-text">
+              Sit comfortably with elbows bent at roughly a right angle. Curve your fingers gently over the keyboard as if holding a small ball, and keep your wrists relaxed and neutral rather than pressing them hard onto the desk.
+            </p>
+          </article>
+
+          <article class="typing-tip-card">
+            <h3 class="typing-tip-title">2. Anchor Index Fingers on F &amp; J</h3>
+            <p class="typing-tip-text">
+              Slide your index fingers across the middle row until you feel the small raised bumps on <strong>F</strong> and <strong>J</strong>. Let your middle, ring, and pinky fingers fall naturally onto <strong>A, S, D</strong> and <strong>K, L, ;</strong>.
+            </p>
+          </article>
+
+          <article class="typing-tip-card">
+            <h3 class="typing-tip-title">3. Reach &amp; Return to Home Row</h3>
+            <p class="typing-tip-text">
+              Use the matching color-coded finger to reach up for number or top-row keys and down for bottom-row keys—then immediately return that finger to its home-row key so your hand never loses its bearings.
+            </p>
+          </article>
+
+          <article class="typing-tip-card">
+            <h3 class="typing-tip-title">4. Stay Relaxed &amp; Eyes on Screen</h3>
+            <p class="typing-tip-text">
+              Keep your hands and shoulders relaxed and press keys lightly. Avoid looking down at the keyboard unnecessarily—checking the on-screen passage and error highlights builds true touch-typing muscle memory much faster.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Educational Content -->
-    <section class="section section-muted" aria-labelledby="how-typing-test-works">
+    <section class="section" aria-labelledby="how-typing-test-works">
       <div class="container">
         <div class="article-content">
           <h2 id="how-typing-test-works">How the Typing Speed Test Works</h2>
@@ -267,7 +574,7 @@
             The TextTools Hub Typing Speed Test &amp; Practice tool measures how quickly and accurately you type real paragraphs directly inside your web browser. As soon as you type your first character, the selected timer begins automatically and highlights each character green for a match, red with an underline for an error, and blue to show your exact next character.
           </p>
           <p>
-            You can take a structured <strong>1-minute</strong>, <strong>3-minute</strong>, or <strong>5-minute</strong> timed test, or switch to untimed <strong>Practice Mode</strong> whenever you want to focus on clean rhythm without clock pressure. Tests finish automatically when time runs out or as soon as you complete the entire paragraph.
+            You can take a structured <strong>1-minute</strong>, <strong>3-minute</strong>, or <strong>5-minute</strong> timed test, or switch to untimed <strong>Practice Mode</strong> whenever you want to focus on clean rhythm and proper finger placement without clock pressure. Tests finish automatically when time runs out or as soon as you complete the entire paragraph.
           </p>
 
           <div class="section-subblock">
@@ -301,7 +608,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class="section" aria-labelledby="tst-faq-heading">
+    <section class="section section-muted" aria-labelledby="tst-faq-heading">
       <div class="container">
         <div class="section-header">
           <h2 id="tst-faq-heading" class="section-title">Frequently Asked Questions</h2>
@@ -355,7 +662,7 @@
               </svg>
             </summary>
             <div class="faq-answer">
-              Once you type your first character, paragraph controls lock to protect your active session from accidental resets. Click <strong>Reset</strong> to unlock and pick another passage, or finish the test to use <strong>New Text</strong>.
+              Once you type your first character, paragraph controls lock to protect your active session from accidental resets. Click <strong>Restart</strong> to unlock and pick another passage, or finish the test to use <strong>New Text</strong>.
             </div>
           </details>
 

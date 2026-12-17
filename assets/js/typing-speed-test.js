@@ -56,6 +56,25 @@
     practice: "Practice Mode",
   };
 
+  const DURATION_BADGES = {
+    "60": "1 min",
+    "180": "3 min",
+    "300": "5 min",
+    practice: "Untimed",
+  };
+
+  const FINGER_DESCRIPTIONS = {
+    lp: "Left Pinky: rests on home key A and reaches `, 1, Q, Z, Tab, Caps Lock, and left Shift.",
+    lr: "Left Ring Finger: rests on home key S and reaches 2, W, and X.",
+    lm: "Left Middle Finger: rests on home key D and reaches 3, E, and C.",
+    li: "Left Index Finger: anchors on F (feel the raised bump) and reaches 4, 5, R, T, G, V, and B.",
+    ri: "Right Index Finger: anchors on J (feel the raised bump) and reaches 6, 7, Y, U, H, N, and M.",
+    rm: "Right Middle Finger: rests on home key K and reaches 8, I, and comma (,).",
+    rr: "Right Ring Finger: rests on home key L and reaches 9, O, and period (.).",
+    rp: "Right Pinky: rests on home key ; and reaches 0, -, =, P, [, ], \\, ', /, Backspace, Enter, and right Shift.",
+    th: "Both Thumbs: hover lightly above the Spacebar and tap it comfortably between words.",
+  };
+
   /**
    * Split text into characters safely, normalizing line breaks.
    * @param {string} text
@@ -155,13 +174,137 @@
     return MODE_LABELS[mode] || "Typing Test";
   }
 
+  /**
+   * Short, helpful performance message based on WPM and accuracy.
+   * @param {{ totalTyped: number, accuracy: number, wpm: number }} stats
+   * @returns {string}
+   */
+  function getPerformanceFeedback(stats) {
+    if (!stats || stats.totalTyped === 0) {
+      return "No characters were typed yet. Click Try Again whenever you are ready to begin.";
+    }
+    if (stats.accuracy < 80) {
+      return "Focus on accuracy first. Slow down slightly, keep your fingers anchored on the home row (A S D F and J K L ;), and aim for 90%+ accuracy before pushing speed.";
+    }
+    if (stats.wpm >= 70 && stats.accuracy >= 96) {
+      return "Outstanding pace and precision! Your touch-typing rhythm is fast, steady, and highly accurate.";
+    }
+    if (stats.wpm >= 50 && stats.accuracy >= 93) {
+      return "Great job! You have strong everyday speed and solid accuracy—try a longer passage or 3-minute test to build even smoother endurance.";
+    }
+    if (stats.wpm >= 30 && stats.accuracy >= 88) {
+      return "Nice steady progress! Keep returning each finger to its home-row key (F and J anchors) after reaching for other keys, and your speed will keep climbing.";
+    }
+    return "Good practice run! Keep your hands relaxed, watch the screen instead of the keyboard, and let clean accuracy guide a comfortable rhythm.";
+  }
+
+  function initFingerPlacementGuide() {
+    const diagram = document.getElementById("tst-keyboard-diagram");
+    const tipEl = document.getElementById("tst-finger-tip");
+    const resetBtn = document.getElementById("tst-finger-reset-btn");
+
+    if (!diagram || !tipEl) {
+      return;
+    }
+
+    const keys = Array.from(diagram.querySelectorAll(".kb-key[data-finger]"));
+    const fingerButtons = Array.from(document.querySelectorAll(".finger-item[data-finger]"));
+    const defaultTipHtml =
+      "Hover, tap, or focus any key or finger below to highlight its zone. Notice the raised bumps on <strong>F</strong> and <strong>J</strong>.";
+    let pinnedFinger = null;
+
+    function applyHighlight(finger) {
+      if (!finger || !FINGER_DESCRIPTIONS[finger]) {
+        diagram.classList.remove("has-focus");
+        keys.forEach(function (key) {
+          key.classList.remove("is-highlighted");
+        });
+        fingerButtons.forEach(function (btn) {
+          btn.classList.remove("is-active");
+        });
+        tipEl.innerHTML = defaultTipHtml;
+        if (resetBtn) {
+          resetBtn.hidden = true;
+        }
+        return;
+      }
+
+      diagram.classList.add("has-focus");
+      keys.forEach(function (key) {
+        key.classList.toggle("is-highlighted", key.dataset.finger === finger);
+      });
+      fingerButtons.forEach(function (btn) {
+        btn.classList.toggle("is-active", btn.dataset.finger === finger);
+      });
+      tipEl.textContent = FINGER_DESCRIPTIONS[finger];
+      if (resetBtn) {
+        resetBtn.hidden = pinnedFinger === null;
+      }
+    }
+
+    keys.forEach(function (key) {
+      key.addEventListener("mouseenter", function () {
+        if (!pinnedFinger) {
+          applyHighlight(key.dataset.finger);
+        }
+      });
+      key.addEventListener("mouseleave", function () {
+        if (!pinnedFinger) {
+          applyHighlight(null);
+        }
+      });
+      key.addEventListener("focus", function () {
+        if (!pinnedFinger) {
+          applyHighlight(key.dataset.finger);
+        }
+      });
+      key.addEventListener("blur", function () {
+        if (!pinnedFinger) {
+          applyHighlight(null);
+        }
+      });
+      key.addEventListener("click", function () {
+        const finger = key.dataset.finger;
+        pinnedFinger = pinnedFinger === finger ? null : finger;
+        applyHighlight(pinnedFinger);
+      });
+    });
+
+    fingerButtons.forEach(function (btn) {
+      btn.addEventListener("mouseenter", function () {
+        if (!pinnedFinger) {
+          applyHighlight(btn.dataset.finger);
+        }
+      });
+      btn.addEventListener("mouseleave", function () {
+        if (!pinnedFinger) {
+          applyHighlight(null);
+        }
+      });
+      btn.addEventListener("click", function () {
+        const finger = btn.dataset.finger;
+        pinnedFinger = pinnedFinger === finger ? null : finger;
+        applyHighlight(pinnedFinger);
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        pinnedFinger = null;
+        applyHighlight(null);
+      });
+    }
+  }
+
   function initTypingSpeedTest() {
     const wpmEl = document.getElementById("tst-wpm");
     const accuracyEl = document.getElementById("tst-accuracy");
     const correctEl = document.getElementById("tst-correct");
     const incorrectEl = document.getElementById("tst-incorrect");
+    const errorsCardEl = document.getElementById("tst-errors-card");
     const timerEl = document.getElementById("tst-timer");
     const timerLabelEl = document.getElementById("tst-timer-label");
+    const durationBadgeEl = document.getElementById("tst-duration-badge");
 
     const modeButtons = Array.from(document.querySelectorAll(".tst-mode-btn"));
     const modeDisplayEl = document.getElementById("tst-mode-display");
@@ -169,20 +312,27 @@
     const changeTextBtn = document.getElementById("tst-change-text-btn");
     const lockNoteEl = document.getElementById("tst-lock-note");
 
+    const editorCardEl = document.getElementById("tst-editor-card");
     const promptBox = document.getElementById("tst-prompt");
     const inputEl = document.getElementById("tst-input");
+    const progressBarEl = document.getElementById("tst-progress-bar");
+    const progressFillEl = document.getElementById("tst-progress-fill");
     const progressLabelEl = document.getElementById("tst-progress-label");
+    const progressPercentEl = document.getElementById("tst-progress-percent");
     const statusLabelEl = document.getElementById("tst-status-label");
 
+    const startBtn = document.getElementById("tst-start-btn");
     const restartBtn = document.getElementById("tst-restart-btn");
     const finishPracticeBtn = document.getElementById("tst-finish-btn");
 
     const resultsCard = document.getElementById("tst-results");
     const resultModeBadge = document.getElementById("tst-result-mode");
+    const resultMessageEl = document.getElementById("tst-result-message");
     const resultWpmEl = document.getElementById("tst-result-wpm");
     const resultAccuracyEl = document.getElementById("tst-result-accuracy");
     const resultCorrectEl = document.getElementById("tst-result-correct");
     const resultIncorrectEl = document.getElementById("tst-result-incorrect");
+    const resultTotalEl = document.getElementById("tst-result-total");
     const resultDurationEl = document.getElementById("tst-result-duration");
     const tryAgainBtn = document.getElementById("tst-try-again-btn");
     const newTextBtn = document.getElementById("tst-new-text-btn");
@@ -237,7 +387,7 @@
       changeTextBtn.disabled = locked;
       if (lockNoteEl) {
         lockNoteEl.textContent = locked
-          ? "Passage locked during active typing — press Reset to switch."
+          ? "Passage locked during active typing — press Restart to switch."
           : "Select a passage or click Change Text before starting.";
       }
     }
@@ -297,10 +447,32 @@
       if (modeDisplayEl) {
         modeDisplayEl.textContent = getModeLabel(currentMode);
       }
+      if (durationBadgeEl) {
+        durationBadgeEl.textContent = DURATION_BADGES[currentMode] || "Timed";
+      }
       if (currentMode === "practice") {
         timerLabelEl.textContent = "Practice Time";
       } else {
         timerLabelEl.textContent = "Time Remaining";
+      }
+      if (startBtn) {
+        startBtn.textContent = currentMode === "practice" ? "Start Practice" : "Start Test";
+      }
+    }
+
+    function updateProgressUi(totalTyped, targetLen) {
+      const pct = targetLen > 0 ? Math.min(100, Math.round((totalTyped / targetLen) * 100)) : 0;
+      if (progressLabelEl) {
+        progressLabelEl.textContent = totalTyped + " / " + targetLen + " characters typed";
+      }
+      if (progressPercentEl) {
+        progressPercentEl.textContent = pct + "% complete";
+      }
+      if (progressFillEl) {
+        progressFillEl.style.width = pct + "%";
+      }
+      if (progressBarEl) {
+        progressBarEl.setAttribute("aria-valuenow", String(pct));
       }
     }
 
@@ -317,6 +489,9 @@
       accuracyEl.textContent = formatAccuracy(stats.accuracy);
       correctEl.textContent = String(stats.correctChars);
       incorrectEl.textContent = String(stats.incorrectChars);
+      if (errorsCardEl) {
+        errorsCardEl.classList.toggle("has-errors", stats.incorrectChars > 0);
+      }
 
       if (currentMode === "practice") {
         timerEl.textContent = formatDuration(Math.floor(elapsedMs / 1000));
@@ -329,10 +504,7 @@
         timerEl.textContent = formatDuration(displaySec);
       }
 
-      if (progressLabelEl) {
-        progressLabelEl.textContent = stats.totalTyped + " / " + targetLen + " characters typed";
-      }
-
+      updateProgressUi(stats.totalTyped, targetLen);
       updatePromptHighlights(typedValue);
     }
 
@@ -345,6 +517,12 @@
       inputEl.readOnly = true;
       setPassageLocked(false);
 
+      if (editorCardEl) {
+        editorCardEl.classList.remove("is-running", "is-ready");
+      }
+      if (startBtn) {
+        startBtn.hidden = true;
+      }
       if (finishPracticeBtn) {
         finishPracticeBtn.hidden = true;
       }
@@ -370,29 +548,42 @@
       accuracyEl.textContent = formatAccuracy(finalStats.accuracy);
       correctEl.textContent = String(finalStats.correctChars);
       incorrectEl.textContent = String(finalStats.incorrectChars);
+      if (errorsCardEl) {
+        errorsCardEl.classList.toggle("has-errors", finalStats.incorrectChars > 0);
+      }
       timerEl.textContent = isTimed
         ? formatDuration(reason === "time" ? 0 : Math.max(0, Math.ceil((timedLimitMs - rawElapsedMs) / 1000)))
         : formatDuration(finalDurationSeconds);
 
+      updateProgressUi(finalStats.totalTyped, finalStats.targetLength);
       updatePromptHighlights(typedValue);
 
       if (statusLabelEl) {
         statusLabelEl.textContent =
           reason === "time"
-            ? "Time expired — review your results below."
-            : "Test finished — review your results below.";
+            ? "Time expired — review your results above."
+            : "Test completed — review your results above.";
       }
 
       if (resultModeBadge) {
         resultModeBadge.textContent = getModeLabel(currentMode);
       }
+      if (resultMessageEl) {
+        resultMessageEl.textContent = getPerformanceFeedback(finalStats);
+      }
       resultWpmEl.textContent = String(finalStats.wpm);
       resultAccuracyEl.textContent = formatAccuracy(finalStats.accuracy);
       resultCorrectEl.textContent = String(finalStats.correctChars);
       resultIncorrectEl.textContent = String(finalStats.incorrectChars);
+      if (resultTotalEl) {
+        resultTotalEl.textContent = String(finalStats.totalTyped);
+      }
       resultDurationEl.textContent = formatDuration(finalDurationSeconds);
 
       resultsCard.hidden = false;
+      if (typeof resultsCard.scrollIntoView === "function") {
+        resultsCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     }
 
     function tickTimer() {
@@ -420,6 +611,12 @@
       resultsCard.hidden = true;
       setPassageLocked(false);
 
+      if (editorCardEl) {
+        editorCardEl.classList.remove("is-running", "is-ready");
+      }
+      if (startBtn) {
+        startBtn.hidden = false;
+      }
       if (finishPracticeBtn) {
         finishPracticeBtn.hidden = true;
       }
@@ -477,6 +674,25 @@
       }
     });
 
+    if (startBtn) {
+      startBtn.addEventListener("click", function () {
+        if (status === "finished") {
+          resetAttempt(true);
+          return;
+        }
+        if (editorCardEl) {
+          editorCardEl.classList.add("is-ready");
+        }
+        if (statusLabelEl) {
+          statusLabelEl.textContent =
+            currentMode === "practice"
+              ? "Ready — start typing at your own pace."
+              : "Ready — begin typing now; timer starts on your first keystroke.";
+        }
+        inputEl.focus();
+      });
+    }
+
     inputEl.addEventListener("input", function () {
       if (status === "finished") {
         return;
@@ -493,7 +709,14 @@
         status = "running";
         startTimeMs = Date.now();
         setPassageLocked(true);
-        intervalId = setInterval(tickTimer, 200);
+        if (editorCardEl) {
+          editorCardEl.classList.remove("is-ready");
+          editorCardEl.classList.add("is-running");
+        }
+        if (startBtn) {
+          startBtn.hidden = true;
+        }
+        intervalId = setInterval(tickTimer, 100);
         if (finishPracticeBtn && currentMode === "practice") {
           finishPracticeBtn.hidden = false;
         }
@@ -540,6 +763,7 @@
 
     // Initial render
     selectPassage(0, false);
+    initFingerPlacementGuide();
   }
 
   if (typeof document !== "undefined") {
@@ -553,6 +777,7 @@
       formatDuration: formatDuration,
       formatAccuracy: formatAccuracy,
       getModeLabel: getModeLabel,
+      getPerformanceFeedback: getPerformanceFeedback,
     };
   }
 })();
